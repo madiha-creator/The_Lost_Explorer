@@ -6,7 +6,7 @@ import logging
 from app.config import Settings
 from app.fallback import FallbackHints
 from app.prompts import build_hint_prompt
-from app.providers.base import Provider
+from app.providers.base import Provider, ProviderError
 from app.safety import clean_reply
 from app.schemas import HintReply, HintRequest
 
@@ -36,6 +36,8 @@ class HintService:
             )
         except TimeoutError:
             return None, "timeout"
+        except ProviderError as error:
+            return None, str(error)
         except Exception as error:
             # Log only the type. The message of an AI error can contain the key.
             return None, f"error {type(error).__name__}"

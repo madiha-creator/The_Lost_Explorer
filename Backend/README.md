@@ -3,11 +3,14 @@
 A small server that gives the player short hints from the island guide.
 If the AI fails or is too slow, the server sends a ready-made hint instead, so the player always gets an answer.
 
-Right now the server uses a **mock AI**: a stand-in with fixed replies. It needs no API key and no internet. The real AI is added in a later step.
+The server can use two AIs:
+
+- **mock** (default): a stand-in with fixed replies. It needs no API key and no internet.
+- **gemini**: the real AI, Google Gemini. It needs an API key.
 
 ## Setup
 
-You need Python 3.11 or newer. Open a terminal in the `Backend` folder.
+You need Python 3.11 or newer. The project is tested with the version in `.python-version`. Open a terminal in the `Backend` folder.
 
 **Windows (PowerShell)**
 
@@ -43,15 +46,46 @@ The server runs at `http://127.0.0.1:8000`. Press Ctrl+C to stop it.
 
 Open `http://127.0.0.1:8000/docs` in a browser to try each endpoint without writing code. This page needs internet to load. The rest of the server does not.
 
+## Use the real AI
+
+1. Create a key in [Google AI Studio](https://aistudio.google.com/apikey).
+2. Copy `.env.example` to `.env`, if you do not have a `.env` file yet.
+3. Change these lines in `.env`:
+
+   ```
+   AI_PROVIDER=gemini
+   AI_API_KEY=your key
+   ```
+
+4. Restart the server.
+
+Leave `AI_MODEL` empty to use `gemini-3.5-flash-lite`. Another Gemini model must support the `minimal` thinking level.
+
+If you only get `"source":"fallback"`, read the reason in the server window:
+
+| Reason in the log | What to do |
+|---|---|
+| `no API key` or `refused the API key` | Check the `AI_API_KEY` line in `.env` |
+| `does not know this model` | Check the `AI_MODEL` line in `.env`, or leave it empty |
+| `request limit reached` | Wait a minute. If it continues, the free limit for today may be used up |
+| `timeout` | The AI took longer than `AI_TIMEOUT_SECONDS` |
+| `reply did not pass the checks` | The AI wrote something too long or not allowed. This can happen sometimes |
+
+Google decides the free limit for each project. See yours in [AI Studio](https://aistudio.google.com/rate-limit). All players share it.
+
 ## Run the tests
 
 ```
 pytest
 python verify.py
+python verify_live.py
 ```
 
 - `pytest` tests the code. It never calls a real AI.
-- `verify.py` starts real servers, sends real requests, and prints PASS or FAIL for each check. You do not need to start the server first. It takes about 15 seconds.
+- `verify.py` starts real servers, sends real requests, and prints PASS or FAIL for each check. You do not need to start the server first. It takes about 15 seconds. It always uses the mock AI.
+- `verify_live.py` tests the real AI. It needs the settings from "Use the real AI" and sends 7 requests to Google. It takes about one minute, because the requests are spaced for the free limit. Its search for invented things only knows a list of words, so read the printed hints too. If Google is slow, one check can fail with the reason `timeout`. Then run it again.
+
+`pytest` and `verify.py` use the mock AI even when `.env` says `gemini`.
 
 ## Settings
 
@@ -59,13 +93,15 @@ The server works without any settings. To change something, copy `.env.example` 
 
 | Setting | Default | Meaning |
 |---|---|---|
-| `AI_PROVIDER` | `mock` | Which AI to use. Only `mock` exists now. |
+| `AI_PROVIDER` | `mock` | Which AI to use: `mock` or `gemini`. |
 | `AI_API_KEY` | empty | Key for the real AI. Not needed for `mock`. |
-| `AI_MODEL` | empty | Model name for the real AI. Not needed for `mock`. |
+| `AI_MODEL` | empty | Model name for the real AI. Empty means `gemini-3.5-flash-lite`. |
 | `AI_TIMEOUT_SECONDS` | `4` | How long to wait for the AI. Keep it below 5, because Unity stops waiting after 5 seconds. |
 | `RATE_LIMIT_PER_MINUTE` | `10` | Hint requests allowed per minute from one IP address. |
 | `ALLOWED_ORIGINS` | empty | Web addresses allowed to call the server. Only needed if the game runs in a browser. Separate with commas. |
 | `MOCK_MODE` | `normal` | Makes the mock AI fail on purpose: `normal`, `error`, `slow`, `empty`, or `long`. |
+
+On Render, the server also reads `RENDER`, which Render sets by itself. Do not set it on your own computer.
 
 **Never put a real key in `.env.example`, in the code, or on GitHub.** The `.env` file is ignored by Git.
 
@@ -145,7 +181,7 @@ curl -X POST http://127.0.0.1:8000/v1/hint \
 
 ### The AI fails (status 200, fallback hint)
 
-Stop the server, set `MOCK_MODE=error` in `.env`, and start it again. Then send the same hint request:
+Stop the server, set `AI_PROVIDER=mock` and `MOCK_MODE=error` in `.env`, and start it again. Then send the same hint request:
 
 ```bash
 curl -X POST http://127.0.0.1:8000/v1/hint \
@@ -178,6 +214,14 @@ Send the hint request 11 times in one minute. Number 11 returns:
 AI problems are never errors. They return status 200 with `"source":"fallback"`.
 
 Requests that return 422 for a broken rule also count towards the limit. Players on the same Wi-Fi can share one IP address, so raise `RATE_LIMIT_PER_MINUTE` for a group demo.
+
+## Notes for Render
+
+The server is not online yet. These parts are ready for it:
+
+- **Python version:** set `PYTHON_VERSION` to `3.14.7` in the service settings. Render also reads `.python-version`, but it looks for it in the project root, and this file is in `Backend/`.
+- **Player address:** behind Render's proxy, the request limit uses the real address of each player. It reads `CF-Connecting-IP` first, then `X-Forwarded-For`. This has only been tested with copied headers, so check it once the server is online.
+- **Settings:** put `AI_PROVIDER` and `AI_API_KEY` in the service settings, never in a file.
 
 ## For the Unity developer
 
@@ -244,7 +288,8 @@ public class HintClient : MonoBehaviour
 | To change | Edit |
 |---|---|
 | Fallback hints | `data/fallback_hints.json`. Every area needs at least one hint. |
-| Prompt text | `app/prompts.py` |
+| Prompt text | `app/prompts.py`. Run `verify_live.py` after a change. |
+| The connection to Gemini | `app/providers/gemini.py` |
 | Reply checks and unsafe words | `app/safety.py` |
 
 Restart the server after editing the hints, and run `pytest`. It checks that every hint follows the same rules as an AI reply.

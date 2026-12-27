@@ -1,5 +1,7 @@
 """The web app: routes and CORS."""
 
+from contextlib import asynccontextmanager
+
 from fastapi import Depends, FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
@@ -15,8 +17,16 @@ from app.services.hint import HintService
 
 def create_app(settings: Settings | None = None, provider: Provider | None = None) -> FastAPI:
     settings = settings or load_settings()
-    hints = HintService(provider or create_provider(settings), settings)
-    app = FastAPI(title="The Lost Explorer API", version="1.0.0")
+    provider = provider or create_provider(settings)
+    hints = HintService(provider, settings)
+    limit = RateLimiter(settings.rate_limit_per_minute, settings.behind_render)
+
+    @asynccontextmanager
+    async def lifespan(_: FastAPI):
+        yield
+        await provider.close()
+
+    app = FastAPI(title="The Lost Explorer API", version="1.0.0", lifespan=lifespan)
 
     if settings.allowed_origins:
         app.add_middleware(
@@ -37,7 +47,7 @@ def create_app(settings: Settings | None = None, provider: Provider | None = Non
     async def health() -> dict[str, str]:
         return {"status": "ok"}
 
-    @app.post("/v1/hint", dependencies=[Depends(RateLimiter(settings.rate_limit_per_minute))])
+    @app.post("/v1/hint", dependencies=[Depends(limit)])
     async def hint(request: HintRequest) -> HintReply:
         return await hints.create(request)
 

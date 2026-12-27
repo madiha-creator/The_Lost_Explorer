@@ -1,8 +1,28 @@
+import os
+
+# Set before the app is imported. Real variables win over .env, so the tests use the
+# mock AI and never hold the real key, whatever .env says.
+os.environ.update({
+    "AI_PROVIDER": "mock", "AI_API_KEY": "", "AI_MODEL": "", "AI_TIMEOUT_SECONDS": "",
+    "RATE_LIMIT_PER_MINUTE": "", "ALLOWED_ORIGINS": "", "MOCK_MODE": "", "RENDER": "",
+})
+
+import httpx
 import pytest
 from fastapi.testclient import TestClient
 
 from app.config import Settings
 from app.main import create_app
+
+
+@pytest.fixture(autouse=True)
+def no_internet(monkeypatch):
+    """Any attempt to call a real AI fails the test."""
+
+    async def blocked(*_):
+        pytest.fail("A test tried to use the internet")
+
+    monkeypatch.setattr(httpx.AsyncHTTPTransport, "handle_async_request", blocked)
 
 
 @pytest.fixture

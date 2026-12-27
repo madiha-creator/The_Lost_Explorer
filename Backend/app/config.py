@@ -19,6 +19,7 @@ class Settings:
     rate_limit_per_minute: int = 10
     allowed_origins: tuple[str, ...] = ()
     mock_mode: str = "normal"
+    behind_render: bool = False
 
 
 def _text(name: str, default: str = "") -> str:
@@ -49,4 +50,6 @@ def load_settings() -> Settings:
         rate_limit_per_minute=_positive("RATE_LIMIT_PER_MINUTE", "10", int),
         allowed_origins=tuple(o.strip().rstrip("/") for o in origins if o.strip()),
         mock_mode=_text("MOCK_MODE", "normal").lower(),
+        # Render sets RENDER=true by itself. Elsewhere the proxy headers can be faked.
+        behind_render=_text("RENDER").lower() == "true",
     )

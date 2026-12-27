@@ -36,3 +36,6 @@ class MockProvider:
         area = re.search(r"^Area: (\w+)$", prompt.system, re.MULTILINE)
         reply = REPLIES[area.group(1)]
         return " ".join([reply] * 20) if self.mode == "long" else reply
+
+    async def close(self) -> None:
+        pass

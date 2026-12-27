@@ -84,7 +84,10 @@ def stop(process: subprocess.Popen) -> None:
 
 @contextmanager
 def server(*extra_args: str, **settings: str):
-    """Run uvicorn on a free port. Every setting is given, so a local .env changes nothing."""
+    """Run uvicorn on a free port. Every setting is given, so a local .env changes nothing.
+
+    The mock AI is used unless the caller asks for another one. Only verify_live.py does.
+    """
     env = os.environ | {
         "AI_PROVIDER": "mock",
         "AI_API_KEY": FAKE_KEY,
@@ -93,6 +96,7 @@ def server(*extra_args: str, **settings: str):
         "RATE_LIMIT_PER_MINUTE": "10",
         "ALLOWED_ORIGINS": "",
         "MOCK_MODE": "normal",
+        "RENDER": "",
     } | settings
     port = free_port()
     command = [sys.executable, "-m", "uvicorn", "app.main:app", "--port", str(port), *extra_args]
@@ -216,6 +220,19 @@ def check_rate_limit() -> None:
         check("/health has no limit", "200 after the 429", str(reply.status_code), reply.status_code == 200)
 
 
+def check_behind_render() -> None:
+    # The same two variables that Render sets by itself.
+    with server(RENDER="true", FORWARDED_ALLOW_IPS="*", RATE_LIMIT_PER_MINUTE="1") as client:
+        def code(ip: str, forwarded: str) -> int:
+            headers = {"CF-Connecting-IP": ip, "X-Forwarded-For": forwarded}
+            return client.post("/v1/hint", json=HINT, headers=headers).status_code
+
+        codes = [code("203.0.113.1", "203.0.113.1"), code("203.0.113.2", "203.0.113.2")]
+        check("behind Render, two players with limit 1", "[200, 200]", str(codes), codes == [200, 200])
+        fake = code("203.0.113.1", "198.51.100.9, 203.0.113.1")
+        check("behind Render, player 1 again with a false address", "429", str(fake), fake == 429)
+
+
 def check_no_key() -> None:
     leaks = sum(FAKE_KEY in text for text in seen)
     check("API key in replies or logs", f"0 leaks in {len(seen)} texts", f"{leaks} leaks", leaks == 0)
@@ -223,7 +240,8 @@ def check_no_key() -> None:
 
 def main() -> int:
     # Each group has its own server, so the groups can run at the same time.
-    jobs = [check_basics, check_combinations, check_error, check_empty, check_long, check_slow, check_rate_limit]
+    jobs = [check_basics, check_combinations, check_error, check_empty, check_long, check_slow, check_rate_limit,
+            check_behind_render]
     with ThreadPoolExecutor(SERVERS_AT_ONCE) as pool:
         for lines in pool.map(run_group, jobs):
             print(*lines, sep="\n", flush=True)
@@ -231,9 +249,9 @@ def main() -> int:
     return finish()
 
 
-def finish() -> int:
+def finish(success: str = "ALL CHECKS PASSED") -> int:
     failed = results.count(False)
-    print(f"CHECKS FAILED: {failed}" if failed else "ALL CHECKS PASSED")
+    print(f"CHECKS FAILED: {failed}" if failed else success)
     return 1 if failed else 0
 
 

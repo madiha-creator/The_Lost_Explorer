@@ -4,7 +4,7 @@ from app import config
 from app.config import Settings, load_settings
 
 NAMES = ["AI_PROVIDER", "AI_API_KEY", "AI_MODEL", "AI_TIMEOUT_SECONDS", "RATE_LIMIT_PER_MINUTE",
-         "ALLOWED_ORIGINS", "MOCK_MODE"]
+         "ALLOWED_ORIGINS", "MOCK_MODE", "RENDER"]
 
 
 @pytest.fixture(autouse=True)
@@ -33,6 +33,11 @@ def test_bad_number_gives_a_clear_message(monkeypatch, value):
     monkeypatch.setenv("AI_TIMEOUT_SECONDS", value)
     with pytest.raises(ValueError, match="AI_TIMEOUT_SECONDS must be a number above 0"):
         load_settings()
+
+
+def test_render_is_detected(monkeypatch):
+    monkeypatch.setenv("RENDER", "true")
+    assert load_settings().behind_render
 
 
 def test_key_is_hidden_when_settings_are_printed():

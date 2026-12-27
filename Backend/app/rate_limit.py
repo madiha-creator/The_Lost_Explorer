@@ -7,6 +7,8 @@ from collections.abc import Callable
 
 from fastapi import HTTPException, Request
 
+from app.client_ip import client_ip
+
 WINDOW_SECONDS = 60
 CLEANUP_SIZE = 1000
 
@@ -14,13 +16,15 @@ CLEANUP_SIZE = 1000
 class RateLimiter:
     """Used as a FastAPI dependency on the routes that need a limit."""
 
-    def __init__(self, limit: int, clock: Callable[[], float] = time.monotonic) -> None:
+    def __init__(self, limit: int, behind_render: bool = False,
+                 clock: Callable[[], float] = time.monotonic) -> None:
         self.limit = limit
+        self.behind_render = behind_render
         self.clock = clock
         self.requests: dict[str, deque[float]] = {}
 
     async def __call__(self, request: Request) -> None:
-        wait = self.seconds_to_wait(request.client.host if request.client else "unknown")
+        wait = self.seconds_to_wait(client_ip(request, self.behind_render))
         if wait:
             raise HTTPException(429, "Too many requests. Please wait a moment.", {"Retry-After": str(wait)})
 
