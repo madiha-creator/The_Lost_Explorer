@@ -97,11 +97,11 @@ The server works without any settings. To change something, copy `.env.example` 
 | `AI_API_KEY` | empty | Key for the real AI. Not needed for `mock`. |
 | `AI_MODEL` | empty | Model name for the real AI. Empty means `gemini-3.5-flash-lite`. |
 | `AI_TIMEOUT_SECONDS` | `4` | How long to wait for the AI. Keep it below 5, because Unity stops waiting after 5 seconds. |
-| `RATE_LIMIT_PER_MINUTE` | `10` | Hint requests allowed per minute from one IP address. |
+| `RATE_LIMIT_PER_MINUTE` | `10` | Hint requests allowed per minute from one IP address. Approximate on Vercel, see [Online server](#online-server-vercel). |
 | `ALLOWED_ORIGINS` | empty | Web addresses allowed to call the server. Only needed if the game runs in a browser. Separate with commas. |
 | `MOCK_MODE` | `normal` | Makes the mock AI fail on purpose: `normal`, `error`, `slow`, `empty`, or `long`. |
 
-On Render, the server also reads `RENDER`, which Render sets by itself. Do not set it on your own computer.
+The server also reads `VERCEL` and `RENDER`. The host sets them by itself. Do not set them on your own computer.
 
 **Never put a real key in `.env.example`, in the code, or on GitHub.** The `.env` file is ignored by Git.
 
@@ -215,18 +215,44 @@ AI problems are never errors. They return status 200 with `"source":"fallback"`.
 
 Requests that return 422 for a broken rule also count towards the limit. Players on the same Wi-Fi can share one IP address, so raise `RATE_LIMIT_PER_MINUTE` for a group demo.
 
-## Notes for Render
+## Online server (Vercel)
 
-The server is not online yet. These parts are ready for it:
+Address: `https://the-lost-explorer-blue.vercel.app`
 
-- **Python version:** set `PYTHON_VERSION` to `3.14.7` in the service settings. Render also reads `.python-version`, but it looks for it in the project root, and this file is in `Backend/`.
-- **Player address:** behind Render's proxy, the request limit uses the real address of each player. It reads `CF-Connecting-IP` first, then `X-Forwarded-For`. This has only been tested with copied headers, so check it once the server is online.
-- **Settings:** put `AI_PROVIDER` and `AI_API_KEY` in the service settings, never in a file.
+```bash
+curl https://the-lost-explorer-blue.vercel.app/health
+```
+
+```json
+{"status":"ok"}
+```
+
+**Settings.** Set these in the Vercel dashboard, under Environment Variables. Never put them in a file.
+
+| Setting | Value |
+|---|---|
+| `AI_PROVIDER` | `gemini` |
+| `AI_API_KEY` | your key |
+| `ALLOWED_ORIGINS` | Only if the game runs in a browser |
+
+- The other settings have good defaults. Leave them out.
+- Keep "Enable access to System Environment Variables" switched on. Vercel then sets `VERCEL=1`, which tells the server where to find the player's address.
+- After changing a setting, deploy again. The running version keeps the old values.
+
+**Request limit.** The limit is for each player's IP address. On Vercel, the server reads the address from `X-Forwarded-For`. Vercel [overwrites this header](https://vercel.com/docs/headers/request-headers#x-forwarded-for), so a player cannot fake it.
+
+**The limit is approximate.** It is stored in memory, and Vercel can run several copies of the server. Each copy counts alone, so a player can sometimes send more than 10 requests in one minute. The count also starts again when a copy restarts. An exact limit would need a shared database.
+
+**The first request can be slow.** After a quiet time, the first hint took about 4.4 seconds in our tests, and was sometimes a fallback. Later hints usually took 1 to 2 seconds. Calling `/health` first did not help.
+
+### Using Render instead
+
+The server also works behind Render's proxy. There it reads `CF-Connecting-IP` first, then `X-Forwarded-For`. This has only been tested with copied headers. Set `PYTHON_VERSION` to `3.14.7` in the service settings, because Render looks for `.python-version` in the project root and not in `Backend/`.
 
 ## For the Unity developer
 
-- Address on your own computer: `http://127.0.0.1:8000`. Keep it in one place, because it changes when the server goes online.
-- Set the request timeout to 5 seconds. The server answers in about 4 seconds at most, even when the AI is slow.
+- Online address: `https://the-lost-explorer-blue.vercel.app`. On your own computer: `http://127.0.0.1:8000`. Keep it in one place, so it is easy to change.
+- Set the request timeout to 5 seconds. The server stops waiting for the AI after 4 seconds. Starting up and the internet add some time, so the first request can take longer.
 - Show `hint` the same way for `ai` and `fallback`. The player should not notice a difference.
 - **Keep a few hints inside the game too.** If there is no internet or the server is off, no reply comes at all. Use them for any failed request, including 429.
 - `JsonUtility` turns an empty (`null`) string into `""`. That is fine for `question`, but `guide_style` must be `wise`, `funny`, or `mysterious`, or you get 422.

@@ -4,7 +4,7 @@ import os
 # mock AI and never hold the real key, whatever .env says.
 os.environ.update({
     "AI_PROVIDER": "mock", "AI_API_KEY": "", "AI_MODEL": "", "AI_TIMEOUT_SECONDS": "",
-    "RATE_LIMIT_PER_MINUTE": "", "ALLOWED_ORIGINS": "", "MOCK_MODE": "", "RENDER": "",
+    "RATE_LIMIT_PER_MINUTE": "", "ALLOWED_ORIGINS": "", "MOCK_MODE": "", "RENDER": "", "VERCEL": "",
 })
 
 import httpx

@@ -19,7 +19,7 @@ class Settings:
     rate_limit_per_minute: int = 10
     allowed_origins: tuple[str, ...] = ()
     mock_mode: str = "normal"
-    behind_render: bool = False
+    host: str = ""  # "vercel", "render", or empty
 
 
 def _text(name: str, default: str = "") -> str:
@@ -37,6 +37,15 @@ def _positive(name: str, default: str, convert):
     return value
 
 
+def _host() -> str:
+    """Vercel and Render set these by themselves. Elsewhere the proxy headers can be faked."""
+    if _text("VERCEL") == "1":
+        return "vercel"
+    if _text("RENDER").lower() == "true":
+        return "render"
+    return ""
+
+
 def load_settings() -> Settings:
     # Real environment variables win over .env, so a host can set its own values.
     # utf-8-sig also accepts files saved by Windows Notepad with a hidden marker.
@@ -50,6 +59,5 @@ def load_settings() -> Settings:
         rate_limit_per_minute=_positive("RATE_LIMIT_PER_MINUTE", "10", int),
         allowed_origins=tuple(o.strip().rstrip("/") for o in origins if o.strip()),
         mock_mode=_text("MOCK_MODE", "normal").lower(),
-        # Render sets RENDER=true by itself. Elsewhere the proxy headers can be faked.
-        behind_render=_text("RENDER").lower() == "true",
+        host=_host(),
     )

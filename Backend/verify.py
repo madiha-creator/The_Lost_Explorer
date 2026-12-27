@@ -97,6 +97,7 @@ def server(*extra_args: str, **settings: str):
         "ALLOWED_ORIGINS": "",
         "MOCK_MODE": "normal",
         "RENDER": "",
+        "VERCEL": "",
     } | settings
     port = free_port()
     command = [sys.executable, "-m", "uvicorn", "app.main:app", "--port", str(port), *extra_args]
@@ -233,6 +234,20 @@ def check_behind_render() -> None:
         check("behind Render, player 1 again with a false address", "429", str(fake), fake == 429)
 
 
+def check_behind_vercel() -> None:
+    # On Vercel, X-Forwarded-For always holds the real address. A client can still
+    # send the headers of other hosts, so those must change nothing.
+    with server(VERCEL="1", RATE_LIMIT_PER_MINUTE="1") as client:
+        def code(ip: str, fake: str) -> int:
+            headers = {"X-Forwarded-For": ip, "CF-Connecting-IP": fake, "X-Real-IP": fake}
+            return client.post("/v1/hint", json=HINT, headers=headers).status_code
+
+        codes = [code("203.0.113.1", "198.51.100.1"), code("203.0.113.2", "198.51.100.2")]
+        check("behind Vercel, two players with limit 1", "[200, 200]", str(codes), codes == [200, 200])
+        fake = code("203.0.113.1", "198.51.100.9")
+        check("behind Vercel, player 1 again with a false address", "429", str(fake), fake == 429)
+
+
 def check_no_key() -> None:
     leaks = sum(FAKE_KEY in text for text in seen)
     check("API key in replies or logs", f"0 leaks in {len(seen)} texts", f"{leaks} leaks", leaks == 0)
@@ -241,7 +256,7 @@ def check_no_key() -> None:
 def main() -> int:
     # Each group has its own server, so the groups can run at the same time.
     jobs = [check_basics, check_combinations, check_error, check_empty, check_long, check_slow, check_rate_limit,
-            check_behind_render]
+            check_behind_render, check_behind_vercel]
     with ThreadPoolExecutor(SERVERS_AT_ONCE) as pool:
         for lines in pool.map(run_group, jobs):
             print(*lines, sep="\n", flush=True)
