@@ -33,25 +33,48 @@ def codes_for(client, body, *headers):
 
 @pytest.mark.parametrize("header", ["CF-Connecting-IP", "X-Forwarded-For"])
 def test_players_behind_render_have_their_own_limit(make_client, body, header):
-    client = make_client(rate_limit_per_minute=1, behind_render=True)
+    client = make_client(rate_limit_per_minute=1, host="render")
     one, two = {header: "203.0.113.1"}, {header: "203.0.113.2"}
     assert codes_for(client, body, one, two, one) == [200, 200, 429]
 
 
-def test_false_forwarded_address_does_not_avoid_the_limit(make_client, body):
-    client = make_client(rate_limit_per_minute=1, behind_render=True)
+def test_false_address_does_not_avoid_the_limit_on_render(make_client, body):
+    client = make_client(rate_limit_per_minute=1, host="render")
     headers = [{"CF-Connecting-IP": "203.0.113.1", "X-Forwarded-For": f"198.51.100.{n}"} for n in (1, 2)]
     assert codes_for(client, body, *headers) == [200, 429]
 
 
-def test_proxy_headers_are_ignored_outside_render(make_client, body):
+def test_proxy_headers_are_ignored_without_a_known_host(make_client, body):
     client = make_client(rate_limit_per_minute=1)
     headers = [{"CF-Connecting-IP": f"203.0.113.{n}", "X-Forwarded-For": f"203.0.113.{n}"} for n in (1, 2)]
     assert codes_for(client, body, *headers) == [200, 429]
 
 
-def test_broken_proxy_header_uses_the_connection_address(make_client, body):
-    client = make_client(rate_limit_per_minute=1, behind_render=True)
+def test_players_on_vercel_have_their_own_limit(make_client, body):
+    client = make_client(rate_limit_per_minute=1, host="vercel")
+    one, two = {"X-Forwarded-For": "203.0.113.1"}, {"X-Forwarded-For": "203.0.113.2"}
+    assert codes_for(client, body, one, two, one) == [200, 200, 429]
+
+
+@pytest.mark.parametrize(
+    "fake",
+    [
+        # Headers that a client can send, because Vercel does not use them for the address.
+        lambda n: {"CF-Connecting-IP": f"198.51.100.{n}", "X-Forwarded-For": "203.0.113.1"},
+        lambda n: {"X-Real-IP": f"198.51.100.{n}", "Forwarded": f"for=198.51.100.{n}", "X-Forwarded-For": "203.0.113.1"},
+        # Vercel replaces the false address today. This is a second line of defence.
+        lambda n: {"X-Forwarded-For": f"198.51.100.{n}, 203.0.113.1"},
+    ],
+    ids=["cloudflare header", "other headers", "address added in front"],
+)
+def test_false_address_does_not_avoid_the_limit_on_vercel(make_client, body, fake):
+    client = make_client(rate_limit_per_minute=1, host="vercel")
+    assert codes_for(client, body, fake(1), fake(2)) == [200, 429]
+
+
+@pytest.mark.parametrize("host", ["render", "vercel"])
+def test_broken_proxy_header_uses_the_connection_address(make_client, body, host):
+    client = make_client(rate_limit_per_minute=1, host=host)
     assert codes_for(client, body, {"CF-Connecting-IP": "abc"}, {"X-Forwarded-For": "xyz"}) == [200, 429]
 
 

@@ -33,7 +33,7 @@ If the AI fails, is slow, or gives a bad answer, the server sends a hint written
 - **The player's question is marked as player text.** The AI is told not to follow instructions inside it.
 - **The API key stays on the server.** It is never in the game, in replies, or in logs.
 - **Player questions go to Google.** We send them with storage turned off. On the free plan, Google may still use the text to improve its products, so players should not type personal information.
-- **There is a limit** of 10 requests per minute from one IP address.
+- **There is a limit** of about 10 requests per minute from one IP address. Players cannot avoid it by sending a false address. The count is kept in memory, so it is approximate when our host, Vercel, runs several copies of the server.
 
 ## Current status
 
@@ -41,6 +41,6 @@ If the AI fails, is slow, or gives a bad answer, the server sends a hint written
 |---|---|
 | Hint server, checks, and fallback hints | Working and tested |
 | Real AI | Connected and tested with Google Gemini. A mock AI with fixed replies is the default, so the server also runs without a key |
-| Online server | Not deployed yet |
+| Online server | Running on Vercel: `https://the-lost-explorer-blue.vercel.app` |
 | Prompts and fallback hints | Working text. Anila writes the final wording |
 | Create your own island from a mood | Planned |

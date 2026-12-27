@@ -19,7 +19,7 @@ def create_app(settings: Settings | None = None, provider: Provider | None = Non
     settings = settings or load_settings()
     provider = provider or create_provider(settings)
     hints = HintService(provider, settings)
-    limit = RateLimiter(settings.rate_limit_per_minute, settings.behind_render)
+    limit = RateLimiter(settings.rate_limit_per_minute, settings.host)
 
     @asynccontextmanager
     async def lifespan(_: FastAPI):

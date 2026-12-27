@@ -1,4 +1,8 @@
-"""Limits how many requests one IP address can send. Stored in memory only."""
+"""Limits how many requests one IP address can send.
+
+Stored in memory only. If the host runs several copies of the server, each copy
+counts alone, so a player can send more than the limit in total.
+"""
 
 import math
 import time
@@ -16,15 +20,15 @@ CLEANUP_SIZE = 1000
 class RateLimiter:
     """Used as a FastAPI dependency on the routes that need a limit."""
 
-    def __init__(self, limit: int, behind_render: bool = False,
+    def __init__(self, limit: int, host: str = "",
                  clock: Callable[[], float] = time.monotonic) -> None:
         self.limit = limit
-        self.behind_render = behind_render
+        self.host = host
         self.clock = clock
         self.requests: dict[str, deque[float]] = {}
 
     async def __call__(self, request: Request) -> None:
-        wait = self.seconds_to_wait(client_ip(request, self.behind_render))
+        wait = self.seconds_to_wait(client_ip(request, self.host))
         if wait:
             raise HTTPException(429, "Too many requests. Please wait a moment.", {"Retry-After": str(wait)})
 

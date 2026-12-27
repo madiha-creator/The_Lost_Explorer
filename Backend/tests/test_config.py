@@ -4,7 +4,7 @@ from app import config
 from app.config import Settings, load_settings
 
 NAMES = ["AI_PROVIDER", "AI_API_KEY", "AI_MODEL", "AI_TIMEOUT_SECONDS", "RATE_LIMIT_PER_MINUTE",
-         "ALLOWED_ORIGINS", "MOCK_MODE", "RENDER"]
+         "ALLOWED_ORIGINS", "MOCK_MODE", "RENDER", "VERCEL"]
 
 
 @pytest.fixture(autouse=True)
@@ -35,9 +35,10 @@ def test_bad_number_gives_a_clear_message(monkeypatch, value):
         load_settings()
 
 
-def test_render_is_detected(monkeypatch):
-    monkeypatch.setenv("RENDER", "true")
-    assert load_settings().behind_render
+@pytest.mark.parametrize("name, value, host", [("VERCEL", "1", "vercel"), ("RENDER", "true", "render")])
+def test_host_is_detected(monkeypatch, name, value, host):
+    monkeypatch.setenv(name, value)
+    assert load_settings().host == host
 
 
 def test_key_is_hidden_when_settings_are_printed():
