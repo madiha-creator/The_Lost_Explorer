@@ -96,7 +96,7 @@ The server works without any settings. To change something, copy `.env.example` 
 | `AI_PROVIDER` | `mock` | Which AI to use: `mock` or `gemini`. |
 | `AI_API_KEY` | empty | Key for the real AI. Not needed for `mock`. |
 | `AI_MODEL` | empty | Model name for the real AI. Empty means `gemini-3.5-flash-lite`. |
-| `AI_TIMEOUT_SECONDS` | `4` | How long to wait for the AI. Keep it below 5, because Unity stops waiting after 5 seconds. |
+| `AI_TIMEOUT_SECONDS` | `4` | How long to wait for the AI. Keep it well below 8, because Unity stops waiting after 8 seconds, and starting up and the internet also take time. |
 | `RATE_LIMIT_PER_MINUTE` | `10` | Hint requests allowed per minute from one IP address. Approximate on Vercel, see [Online server](#online-server-vercel). |
 | `ALLOWED_ORIGINS` | empty | Web addresses allowed to call the server. Only needed if the game runs in a browser. Separate with commas. |
 | `MOCK_MODE` | `normal` | Makes the mock AI fail on purpose: `normal`, `error`, `slow`, `empty`, or `long`. |
@@ -252,7 +252,7 @@ The server also works behind Render's proxy. There it reads `CF-Connecting-IP` f
 ## For the Unity developer
 
 - Online address: `https://the-lost-explorer-blue.vercel.app`. On your own computer: `http://127.0.0.1:8000`. Keep it in one place, so it is easy to change.
-- Set the request timeout to 5 seconds. The server stops waiting for the AI after 4 seconds. Starting up and the internet add some time, so the first request can take longer.
+- Set the request timeout to 8 seconds. The server stops waiting for the AI after 4 seconds. Starting up and the internet add some time: the first hint after a quiet time took up to 5 seconds in our tests. Let the player keep moving while the hint loads.
 - Show `hint` the same way for `ai` and `fallback`. The player should not notice a difference.
 - **Keep a few hints inside the game too.** If there is no internet or the server is off, no reply comes at all. Use them for any failed request, including 429.
 - `JsonUtility` turns an empty (`null`) string into `""`. That is fine for `question`, but `guide_style` must be `wise`, `funny`, or `mysterious`, or you get 422.
@@ -299,7 +299,7 @@ public class HintClient : MonoBehaviour
             web.uploadHandler = new UploadHandlerRaw(json);
             web.downloadHandler = new DownloadHandlerBuffer();
             web.SetRequestHeader("Content-Type", "application/json");
-            web.timeout = 5;
+            web.timeout = 8;
             yield return web.SendWebRequest();
 
             bool ok = web.result == UnityWebRequest.Result.Success;
