@@ -1,3 +1,4 @@
+
 """Prompt text. Anila writes the final wording.
 
 Only facts about the player's current area are sent, so the model cannot spoil
@@ -16,25 +17,29 @@ class Prompt:
 
 
 AREA_FACTS = {
-    "mountain": (
+     "mountain": (
         "The explorer wakes on a cold mountain after a storm with an old journal. "
         "The island is asleep, and time is stopped at dusk. "
-        "The explorer wants to find a way home."
+        "The journal tells the explorer to walk down the pass to find a way home."
     ),
-    "jungle": "There are three separate steps, in this order. First, free the trapped spirit bird. "
-    "Next, use Life to grow the vine bridge. Last, find the Royal Key. "
-    "The key does not free the bird.",
-    "shrine": "The player opens the shrine with the Royal Key, uses Light to reveal symbols, "
-    "and presses them in order. The clue to the order is in the journal.",
-    "cave": "The Echo Guardian learns repeated moves, so the player must change tactics.",
-    "gate": "The player must place the King's Crest and use both powers.",
+    
+    "jungle": (
+        "The spirit bird can be freed. The freed bird gives the Royal Key, and Life can grow the vine bridge. "
+         "The Royal Key does not free the bird."
+    ),
+    "shrine": (
+        "The Royal Key opens the Shrine. Light reveals hidden symbols, "
+        "and the journal contains a clue to their order."
+    ),
+    "cave": "The Echo Guardian adapts to the explorer's repeated moves, so changing tactics works best.",
+    "gate": "The King's Crest and both powers open the Ancient Gate.",
 }
 
 LEVEL_TONES = {
-    0: "The island is asleep. The spirit bird is still trapped. Speak softly and mysteriously.",
-    1: "The spirit bird is free, and the island is beginning to awaken. Sound gently hopeful.",
-    2: "The Shrine puzzle is solved, and the island's awakening has progressed. Sound clearer and more encouraging.",
-    3: "The Ancient Gate is open, and the island is fully awake. Sound strong and hopeful.",
+    0: "The island is asleep. The spirit bird is still trapped. You are a faint voice from the journal. Speak softly and mysteriously.",
+    1: "The spirit bird is free, and the island is beginning to awaken. You are the spirit bird speaking to the player. Sound gently hopeful.",
+    2: "The Shrine puzzle is solved, and the island's awakening has progressed. You are the spirit bird speaking to the player. Sound clearer and warmer.",
+    3: "The Ancient Gate is open, and the island is fully awake. You are the spirit bird speaking to the player. Sound strong and hopeful.",
 }
 
 STYLE_TONES = {
@@ -85,3 +90,4 @@ def build_hint_prompt(request: HintRequest) -> Prompt:
     clues = ", ".join(request.discovered_clues) or "none"
     user = f"Clues found: {clues}\n<player_question>\n{question}\n</player_question>"
     return Prompt(system=system, user=user)
+
