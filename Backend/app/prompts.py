@@ -16,7 +16,11 @@ class Prompt:
 
 
 AREA_FACTS = {
-    "mountain": "The player must find and read the journal, then walk down the pass.",
+    "mountain": (
+        "The explorer wakes on a cold mountain after a storm with an old journal. "
+        "The island is asleep, and time is stopped at dusk. "
+        "The explorer wants to find a way home."
+    ),
     "jungle": "There are three separate steps, in this order. First, free the trapped spirit bird. "
     "Next, use Life to grow the vine bridge. Last, find the Royal Key. "
     "The key does not free the bird.",
@@ -27,10 +31,10 @@ AREA_FACTS = {
 }
 
 LEVEL_TONES = {
-    0: "The spirit bird is still trapped. Write as a faint voice from the journal.",
-    1: "You are the spirit bird, weak and sleepy.",
-    2: "You are the spirit bird, clearer and warmer.",
-    3: "You are the spirit bird, strong and hopeful.",
+    0: "The island is asleep. The spirit bird is still trapped. Speak softly and mysteriously.",
+    1: "The spirit bird is free, and the island is beginning to awaken. Sound gently hopeful.",
+    2: "The Shrine puzzle is solved, and the island's awakening has progressed. Sound clearer and more encouraging.",
+    3: "The Ancient Gate is open, and the island is fully awake. Sound strong and hopeful.",
 }
 
 STYLE_TONES = {
@@ -45,9 +49,11 @@ Give the player one short hint.
 
 Area: {area}
 Facts: {facts}
-Voice: {level_tone} {style_tone}
+Island Awakening: {level_tone}
+Voice Style: {style_tone}
 
 Rules:
+- Respect the current island awakening level. Do not describe a future objective as already completed.
 - Use 1 or 2 full sentences and at most 200 characters in total.
 - Use plain text only: no links, no asterisks, no emojis.
 - Show the voice through your choice of words. Do not write sounds or actions,
