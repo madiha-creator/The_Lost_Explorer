@@ -17,21 +17,22 @@ class Prompt:
 
 
 AREA_FACTS = {
-    "mountain": (
+     "mountain": (
         "The explorer wakes on a cold mountain after a storm with an old journal. "
         "The island is asleep, and time is stopped at dusk. "
-        "The explorer must read the journal, then walk down the pass to find a way home."
+        "The journal tells the explorer to walk down the pass to find a way home."
     ),
+    
     "jungle": (
-        "The spirit bird can be freed, Life can grow the vine bridge, and the Royal Key is found in the jungle. "
-        "The Royal Key does not free the bird."
+        "The spirit bird can be freed. The freed bird gives the Royal Key, and Life can grow the vine bridge. "
+         "The Royal Key does not free the bird."
     ),
     "shrine": (
         "The Royal Key opens the Shrine. Light reveals hidden symbols, "
         "and the journal contains a clue to their order."
     ),
-    "cave": "The Echo Guardian adapts to the explorer's repeated moves.",
-    "gate": "The King's Crest and both powers are connected to the Ancient Gate.",
+    "cave": "The Echo Guardian adapts to the explorer's repeated moves, so changing tactics works best.",
+    "gate": "The King's Crest and both powers open the Ancient Gate.",
 }
 
 LEVEL_TONES = {
@@ -89,5 +90,4 @@ def build_hint_prompt(request: HintRequest) -> Prompt:
     clues = ", ".join(request.discovered_clues) or "none"
     user = f"Clues found: {clues}\n<player_question>\n{question}\n</player_question>"
     return Prompt(system=system, user=user)
-    stion>\n{question}\n</player_question>"
-    return Prompt(system=system, user=user)
+
