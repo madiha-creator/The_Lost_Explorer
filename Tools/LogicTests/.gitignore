@@ -1,0 +1,4 @@
+bin/
+obj/
+# The main .gitignore hides *.csproj, because Unity creates its own.
+!*.csproj
