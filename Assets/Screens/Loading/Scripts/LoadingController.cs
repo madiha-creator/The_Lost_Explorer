@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Video;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 namespace LostExplorer.LoadingScreen
 {
@@ -28,6 +29,9 @@ namespace LostExplorer.LoadingScreen
         private float shownProgress;
         private float demoTimer;
         private bool finished;
+        private bool loadingNext;
+        private float finishedTimer;
+        public string nextSceneName = "Island";
 
         private void Awake()
         {
@@ -76,6 +80,18 @@ namespace LostExplorer.LoadingScreen
             {
                 float pulse = 0.65f + 0.35f * Mathf.Sin(Time.unscaledTime * 3.2f);
                 var c = pressKeyText.color; c.a = pulse; pressKeyText.color = c;
+            }
+
+            if (finished && !loadingNext)
+            {
+                finishedTimer += Time.unscaledDeltaTime;
+                bool pressed = finishedTimer > 4f || (Keyboard.current != null && Keyboard.current.anyKey.wasPressedThisFrame)
+                    || (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame);
+                if (pressed)
+                {
+                    loadingNext = true;
+                    SceneManager.LoadScene(string.IsNullOrEmpty(nextSceneName) ? "Island" : nextSceneName);
+                }
             }
         }
 
