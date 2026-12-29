@@ -6,8 +6,8 @@
     { "area": "mountain", "awakening_level": 2, "text": "The Shrine puzzle is solved. The island's awakening has grown stronger." },
     { "area": "mountain", "awakening_level": 3, "text": "The Ancient Gate is open. The island is awake, and time moves again." },
 
-    { "area": "jungle", "awakening_level": 0, "text": "Something small is calling for help nearby." },
-    { "area": "jungle", "awakening_level": 1, "text": "The vines listen to Life. Grow the bridge, then look for the Royal Key." },
+    { "area": "jungle", "awakening_level": 0, "text": "Something small is calling for help nearby. Find a way to free the spirit bird." },
+    { "area": "jungle", "awakening_level": 1, "text": "The bird has given you the Royal Key. Use Life to grow the vine bridge." },
     { "area": "jungle", "awakening_level": 2, "text": "The jungle has given you its gifts. Your path leads onward now." },
     { "area": "jungle", "awakening_level": 3, "text": "The jungle sings again. The whole island is awake." },
 
