@@ -1,4 +1,4 @@
-# UI test for Qurat: Dialogue, Pause, Game Over and Ending
+# UI test for Qurat: Dialogue, Pause, Game Over, Ending and HUD
 
 These screens have **not run inside Unity yet**. Please do these steps and send Madeha the results.
 
@@ -94,9 +94,48 @@ Do not save the Island scene after this test.
 | 8 | Press **Esc** | The pause menu closes. The ending opens after the rest of the 3 seconds. |
 | 9 | Press **Esc** while the ending is open | The pause menu does **not** open |
 
-## 7. Use the screens in the game
+## 7. Test the HUD
 
-Add an empty object to the Island scene with `DialogueController`, `PauseMenuController`, `GameOverController` and `EndingController`. The scene also needs a `ProgressManager`. Then the bird dialogue, the pause menu and the ending work by themselves.
+| # | Do this | You should see |
+|---|---|---|
+| 1 | Click **Screens > HUD > Create Test Scene** and press **Play** | At the top right: a wooden box with `Read the journal`, a full red health bar with `5 / 5`, and 4 **dim** icons: Royal Key, King's Crest, Life, Light. On the left: 13 test buttons. No yellow `[HUD]` message. |
+| 2 | Press **H** | A wooden box at the bottom with `Open the old journal and read it. Then follow the pass down the mountain.` It goes away after about 8 seconds. |
+| 3 | Click **JournalRead** | The objective is `Free the spirit bird` |
+| 4 | Click **BirdFreed** | `Take the power of Life` |
+| 5 | Click **HasLife** | The Life icon is green. The objective is `Take the Royal Key`. |
+| 6 | Click **HasRoyalKey** | The Royal Key icon is gold. `Open the Shrine and find Light` |
+| 7 | Press **H** | `Listening to the island...` for 1 second, then `(Test hint) Look where the light touches the stone.` for about 8 seconds |
+| 8 | Click **HasLight** | The Light icon is yellow. `Solve the symbol puzzle` |
+| 9 | Click **PuzzleSolved** | `Take the King's Crest` |
+| 10 | Click **HasCrest** | The King's Crest icon is gold. `Defeat the Echo Guardian` |
+| 11 | Click **GuardianBeaten**, then **GateOpened** | `Open the Ancient Gate`, then `The island is awake` |
+| 12 | Click **Reset the game** | `Read the journal`, and all 4 icons are dim again |
+| 13 | Click **HUD off / on**. Click **HasLife** and **HasRoyalKey**. Click **HUD off / on** again | The HUD goes away. When it comes back, Life and Royal Key are already bright. |
+| 14 | Click **Health -1** three times, then **Health +1** | The red bar gets shorter: `4 / 5`, `3 / 5`, `2 / 5`. Then `3 / 5`. |
+| 15 | Press **Esc**, then **H** | The pause menu opens. **H** does nothing while it is open. |
+| 16 | Close the pause menu. Press **H**, press **Esc** while the hint is there, wait 10 seconds, and press **Esc** again | The hint is still there after the pause, and then it goes away |
+| 17 | Stop Play. Delete `GuideController` from the Hierarchy, press **Play**, and press **H** | The HUD opens. There is **one** yellow message that says `GuideController` was not found. **H** does nothing. Do not save the scene. |
+
+Now test it with the player. Do not save the Island scene after this test.
+
+| # | Do this | You should see |
+|---|---|---|
+| 1 | Open the Island scene, add an empty object with `HudController`, and press **Play** | The HUD opens. There is **one** yellow message that says `ProgressManager` and `GuideController` were not found. |
+| 2 | Look at the top left | The old dark text panel from the player script is still there. It also shows an objective. **This is expected.** The two boxes do not touch. |
+| 3 | Walk, run, kick and dodge | Everything works. The HUD never stops the player. |
+| 4 | Press **H** | The explorer plays a **hit reaction**. **This is expected for now**, because the player scripts also use H as a test key. |
+
+## 8. Use the screens in the game
+
+Add an empty object to the Island scene with `HudController`, `DialogueController`, `PauseMenuController`, `GameOverController` and `EndingController`. The scene also needs a `ProgressManager`, and a `GuideController` with its fields filled (see `Docs/Unity_Setup_For_Ahamed.md`). Then the objective, the icons, the hints, the bird dialogue, the pause menu and the ending work by themselves.
+
+The health bar needs a call each time the health changes, and one at the start:
+
+```csharp
+[SerializeField] private HudController hud;
+
+hud.SetHealth(currentHealth, maxHealth);
+```
 
 Game Over needs one call, `gameOver.Show();`, when the player has no health left. To restart at the cave, listen to `TryAgain`:
 

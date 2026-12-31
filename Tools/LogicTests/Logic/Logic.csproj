@@ -29,6 +29,10 @@
     <Compile Include="../../../Assets/Screens/GameOver/Scripts/GameOverLogic.cs" />
     <Compile Include="../../../Assets/Screens/Ending/Scripts/EndingTimer.cs" />
     <Compile Include="../../../Assets/Screens/Ending/Scripts/EndingText.cs" />
+    <Compile Include="../../../Assets/Screens/HUD/Scripts/Objectives.cs" />
+    <Compile Include="../../../Assets/Screens/HUD/Scripts/HudProgress.cs" />
+    <Compile Include="../../../Assets/Screens/HUD/Scripts/HealthLogic.cs" />
+    <Compile Include="../../../Assets/Screens/HUD/Scripts/HintPanelLogic.cs" />
   </ItemGroup>
 
 </Project>
