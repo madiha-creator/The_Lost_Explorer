@@ -56,10 +56,10 @@ namespace LostExplorer
         private void Update()
         {
             if (!readInput) return;
+            // J is reserved for the journal and H for hints.
             if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame) Kick();
-            if (Keyboard.current != null && Keyboard.current.jKey.wasPressedThisFrame) Kick();
             if (Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame) Dodge();
-            if (Keyboard.current != null && Keyboard.current.hKey.wasPressedThisFrame) Hit();
+            // Hit is started by combat code calling Hit(), not by a key.
         }
 
         private void LateUpdate()
