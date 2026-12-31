@@ -59,13 +59,13 @@ When Play starts, you should see `[AI] Fake mode is on. The server is not used.`
 
 | # | What to do | What you should see in the Console |
 |---|---|---|
-| 1 | **Ask the guide** | `Hint: The wind turns old pages somewhere close by.` |
+| 1 | **Ask the guide** | `Hint: Open the old journal and read it. Then follow the pass down the mountain.` |
 | 2 | **3 Open the shrine, get Light** | `The shrine is closed. The Royal Key is missing.` |
 | 3 | **4 Press the symbols** | `The symbols need Light first.` (3 times) |
 | 4 | **1 Read the journal** | `JournalRead: True` |
 | 5 | **2 Free the bird, get Life and Royal Key** | `BirdFreed: True`, `Awakening level: 1`, `HasLife: True`, `HasRoyalKey: True` |
 | 6 | Set **Area** to `Jungle`, then **Ask the guide** | `Hint loading: True`. After 1 second: `Hint loading: False` and `Hint: (Test hint) Look where the light touches the stone.` |
-| 7 | **Ask the guide** again within 6 seconds of step 6 | `Hint: So sleepy... but the vines still listen to Life.` There is no loading message. |
+| 7 | **Ask the guide** again within 6 seconds of step 6 | `Hint: The bird has given you the Royal Key. Use Life to grow the vine bridge.` There is no loading message. |
 | 8 | **3 Open the shrine, get Light** | `HasLight: True` |
 | 9 | Set **Symbols To Press** to `sun,star`, then **4 Press the symbols** | `Correct symbols: 1`, then `Wrong symbol. Start again.` |
 | 10 | Set it back to `sun,moon,star`, then **4 Press the symbols** | `Correct symbols: 1`, `2`, `3`, then `PuzzleSolved: True`, `Awakening level: 2`, `HasCrest: True`, `Puzzle solved.` |

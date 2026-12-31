@@ -1,0 +1,32 @@
+{
+  "conversations": [
+    {
+      "id": "bird_freed",
+      "speaker": "Spirit Bird",
+      "lines": [
+        "You freed me! I thought I would never see the light again.",
+        "Your kindness has awakened the island's forgotten magic.",
+        "The power of Life is yours now. Use it to make the vines grow.",
+        "Take this Royal Key. It may help you on your journey.",
+        "I will guide you. Together, we can bring this island back to life."
+      ]
+    },
+    {
+      "id": "game_over",
+      "speaker": "",
+      "lines": [
+        "Your journey ends here, but the island's secrets remain.",
+        "Perhaps another attempt will lead you home."
+      ]
+    },
+    {
+      "id": "ending",
+      "speaker": "Spirit Bird",
+      "lines": [
+        "You did it! The ancient magic has returned, and the island is finally awake.",
+        "The endless dusk is over. Look, the sun is rising!",
+        "Your journey has brought life back to this forgotten island. You are finally free to go home."
+      ]
+    }
+  ]
+}

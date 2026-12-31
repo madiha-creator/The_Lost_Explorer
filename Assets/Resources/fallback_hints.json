@@ -1,28 +1,29 @@
+
 {
   "hints": [
-    { "area": "mountain", "awakening_level": 0, "text": "The wind turns old pages somewhere close by." },
-    { "area": "mountain", "awakening_level": 1, "text": "Mmm... the journal first. Then the pass." },
-    { "area": "mountain", "awakening_level": 2, "text": "The journal holds more than memories. Keep its words close as you walk the pass." },
-    { "area": "mountain", "awakening_level": 3, "text": "The mountain is awake with you! Trust the journal and follow the pass down." },
+    { "area": "mountain", "awakening_level": 0, "text": "Open the old journal and read it. Then follow the pass down the mountain." },
+    { "area": "mountain", "awakening_level": 1, "text": "The bird is free; your kindness has stirred the island's forgotten magic." },
+    { "area": "mountain", "awakening_level": 2, "text": "The Shrine puzzle is solved. The island's awakening has grown stronger." },
+    { "area": "mountain", "awakening_level": 3, "text": "The Ancient Gate is open. The island is awake, and time moves again." },
 
-    { "area": "jungle", "awakening_level": 0, "text": "Something small is calling for help nearby." },
-    { "area": "jungle", "awakening_level": 1, "text": "So sleepy... but the vines still listen to Life." },
-    { "area": "jungle", "awakening_level": 2, "text": "Where the path ends, Life can grow a new one. Something royal waits in the green." },
-    { "area": "jungle", "awakening_level": 3, "text": "The jungle sings again! Let Life lead you, and do not leave without the Royal Key." },
+    { "area": "jungle", "awakening_level": 0, "text": "Something small is calling for help nearby. Find a way to free the spirit bird." },
+    { "area": "jungle", "awakening_level": 1, "text": "The bird has given you the Royal Key. Use Life to grow the vine bridge." },
+    { "area": "jungle", "awakening_level": 2, "text": "The jungle has given you its gifts. Your path leads onward now." },
+    { "area": "jungle", "awakening_level": 3, "text": "The jungle sings again. The whole island is awake." },
 
-    { "area": "shrine", "awakening_level": 0, "text": "A quiet door dreams of a royal key." },
-    { "area": "shrine", "awakening_level": 1, "text": "The journal remembers what the stones forgot." },
-    { "area": "shrine", "awakening_level": 2, "text": "Light shows what the stone is hiding. The journal knows how to read it." },
-    { "area": "shrine", "awakening_level": 3, "text": "Shine your Light with courage! Order matters here, and the journal is your friend." },
+    { "area": "shrine", "awakening_level": 0, "text": "The Royal Key opens the Shrine. Light can reveal the hidden symbols." },
+    { "area": "shrine", "awakening_level": 1, "text": "The journal holds the King's clue. Read its words carefully." },
+    { "area": "shrine", "awakening_level": 2, "text": "The stones have answered you. Carry the King's Crest onward." },
+    { "area": "shrine", "awakening_level": 3, "text": "The Shrine is at peace. The King's secret is safe with you." },
 
-    { "area": "cave", "awakening_level": 0, "text": "The dark listens, and it remembers." },
-    { "area": "cave", "awakening_level": 1, "text": "Careful... the echo knows that move already." },
-    { "area": "cave", "awakening_level": 2, "text": "The Echo Guardian learns from habits. Try something it has not seen." },
-    { "area": "cave", "awakening_level": 3, "text": "You are more than an echo! Keep changing your tactics and the Guardian will fall behind." },
+    { "area": "cave", "awakening_level": 0, "text": "The Echo Guardian learns from your repeated moves. Try changing your tactics." },
+    { "area": "cave", "awakening_level": 1, "text": "The island has begun to awaken, but the Echo Guardian still learns your repeated moves." },
+    { "area": "cave", "awakening_level": 2, "text": "The Shrine puzzle is solved. Keep changing your tactics against the Echo Guardian." },
+    { "area": "cave", "awakening_level": 3, "text": "The cave is quiet now. The whole island is awake." },
 
-    { "area": "gate", "awakening_level": 0, "text": "The gate waits for the mark of a king." },
-    { "area": "gate", "awakening_level": 1, "text": "Almost there... the crest has a place to rest." },
-    { "area": "gate", "awakening_level": 2, "text": "Set the King's Crest in its place. Then remember every power you have woken." },
-    { "area": "gate", "awakening_level": 3, "text": "This is the moment! The crest and both of your powers belong together." }
+    { "area": "gate", "awakening_level": 0, "text": "The Ancient Gate remains closed. The King's Crest and both powers hold the way forward." },
+    { "area": "gate", "awakening_level": 1, "text": "The island has begun to awaken. The Ancient Gate still needs the King's Crest and both powers." },
+    { "area": "gate", "awakening_level": 2, "text": "The Shrine puzzle is solved. Use the King's Crest and both powers at the Ancient Gate." },
+    { "area": "gate", "awakening_level": 3, "text": "The Ancient Gate is open. The island is fully awake, and time moves again." }
   ]
 }

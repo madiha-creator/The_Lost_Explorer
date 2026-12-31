@@ -1,0 +1,69 @@
+{
+  "pages": [
+    {
+      "id": "mountain",
+      "title": "Mountain: The Awakening",
+      "parts": [
+        {
+          "unlock": "",
+          "text": "I woke on a cold mountain after a terrible storm. An old journal was beside me. The island seemed frozen in time, and dusk never ended.\n\nI must find a way home. The journal tells me to walk down the mountain pass. Perhaps the path below will lead me somewhere."
+        }
+      ]
+    },
+    {
+      "id": "jungle",
+      "title": "Jungle: The Spirit Bird",
+      "parts": [
+        {
+          "unlock": "JournalRead",
+          "text": "I reached the jungle and discovered a spirit bird trapped there. I had to find a way to free it."
+        },
+        {
+          "unlock": "BirdFreed",
+          "text": "With the power of Life, I can grow vines and restore lost paths. After freeing the bird, something wonderful happened. The island's forgotten magic began to awaken, and the bird became my guide."
+        },
+        {
+          "unlock": "HasRoyalKey",
+          "text": "The bird left me a gift: a golden Royal Key."
+        }
+      ]
+    },
+    {
+      "id": "shrine",
+      "title": "Shrine: The King's Clue",
+      "parts": [
+        {
+          "unlock": "HasRoyalKey",
+          "text": "The Royal Key opens the Shrine. Inside, Light reveals hidden symbols that seem to hold an important secret.\n\nAn old page in the journal, in the King's own hand, says:\n\n\"First came the night. Beneath it stood the peak.\nThen the forest grew. Last of all, the morning came.\"\n\nThese words must hold the answer to the puzzle. I must understand their order to discover what the King left behind."
+        }
+      ]
+    },
+    {
+      "id": "cave",
+      "title": "Cave: The Echo Guardian",
+      "parts": [
+        {
+          "unlock": "HasCrest",
+          "text": "I entered a cave and encountered the Echo Guardian. It learns from my repeated moves and adapts to my actions.\n\nRepeating the same strategy will not work forever. I must change my tactics if I hope to get past it."
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "title": "Ancient Gate: The Final Passage",
+      "parts": [
+        {
+          "unlock": "GuardianBeaten",
+          "text": "At last, I reached the Ancient Gate. The King's Crest and both powers, Life and Light, are needed to open it."
+        },
+        {
+          "unlock": "GateOpened",
+          "text": "As the gate opens, the island finally awakens. Time begins to move again, and the endless dusk comes to an end.\n\nThe sun rises over the island. I have completed the journey, and at last, I can find my way home."
+        }
+      ]
+    }
+  ],
+  "messages": {
+    "puzzleSolved": "The stones are shining. The King's Crest is mine."
+  }
+}
