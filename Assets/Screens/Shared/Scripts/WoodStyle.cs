@@ -50,7 +50,7 @@ namespace LostExplorer
         }
 
         public static Button MakeWoodButton(Transform parent, string label, Vector2 anchorMin, Vector2 anchorMax,
-            UnityAction onClick)
+            UnityAction onClick, int fontSize = 30)
         {
             Image image = MakeWoodPanel(parent, label + "Button", anchorMin, anchorMax);
             var button = image.gameObject.AddComponent<Button>();
@@ -58,8 +58,42 @@ namespace LostExplorer
             // Without this, Enter would press the last clicked button again.
             button.navigation = new Navigation { mode = Navigation.Mode.None };
             button.onClick.AddListener(onClick);
-            MakeText(image.transform, label, 30, Vector2.zero, Vector2.one, Cream, TextAnchor.MiddleCenter, FontStyle.Bold);
+            MakeText(image.transform, label, fontSize, Vector2.zero, Vector2.one, Cream, TextAnchor.MiddleCenter, FontStyle.Bold);
             return button;
+        }
+
+        /// <summary>From 0 to 1, like the sliders in the main menu.</summary>
+        public static Slider MakeSlider(Transform parent, Vector2 anchorMin, Vector2 anchorMax, UnityAction<float> onChange)
+        {
+            var go = new GameObject("Slider", typeof(RectTransform));
+            go.transform.SetParent(parent, false);
+            Place(go.GetComponent<RectTransform>(), anchorMin, anchorMax);
+
+            MakeBlock(go.transform, "Background", new Color(0.25f, 0.22f, 0.18f, 1f));
+            Image fill = MakeBlock(go.transform, "Fill", new Color(1f, 0.78f, 0.30f, 1f));
+            Image handle = MakeBlock(go.transform, "Handle", Color.white);
+            handle.rectTransform.sizeDelta = new Vector2(28f, 0f);
+
+            var slider = go.AddComponent<Slider>();
+            slider.fillRect = fill.rectTransform;
+            slider.handleRect = handle.rectTransform;
+            slider.targetGraphic = handle;
+            slider.navigation = new Navigation { mode = Navigation.Mode.None };
+            slider.minValue = 0f;
+            slider.maxValue = 1f;
+            slider.onValueChanged.AddListener(onChange);
+            return slider;
+        }
+
+        /// <summary>A plain color that fills its parent.</summary>
+        public static Image MakeBlock(Transform parent, string name, Color color)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            var image = go.AddComponent<Image>();
+            image.color = color;
+            Place(image.rectTransform, Vector2.zero, Vector2.one);
+            return image;
         }
 
         public static Text MakeText(Transform parent, string text, int size, Vector2 anchorMin, Vector2 anchorMax,

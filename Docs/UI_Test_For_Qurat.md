@@ -1,8 +1,8 @@
-# UI test for Qurat: Dialogue screen
+# UI test for Qurat: Dialogue, Pause, Game Over and Ending
 
-This screen has **not run inside Unity yet**. Please do these steps and send Madeha the results.
+These screens have **not run inside Unity yet**. Please do these steps and send Madeha the results.
 
-If something is different from the "You should see" column, send the step number, a screenshot, and any red message.
+If something is different from the "You should see" column, send the section and step number, a screenshot, and any red message.
 
 ## 1. Get ready
 
@@ -16,7 +16,7 @@ You should see no red errors. If you see one, stop and send it.
 
 | # | Do this | You should see |
 |---|---|---|
-| 1 | In the top menu, click **Screens > Dialogue > Create Test Scene** | The Console says `Test scene created`. The Hierarchy has `Main Camera`, `Progress` and `Dialogue`. |
+| 1 | In the top menu, click **Screens > Dialogue > Create Test Scene** | The Console says `Test scene created`. The Hierarchy has `Main Camera`, `ProgressManager` and `DialogueTester`. |
 | 2 | Set the Game view to **1920x1080** and press **Play** | A dark blue screen with 6 wooden buttons on the right. No dialogue box yet. |
 | 3 | Click **bird_freed** | A wooden box with a gold edge at the bottom. The name `Spirit Bird` is above it. The first line starts with `You freed me!`. The Console says `Started: bird_freed`. |
 | 4 | Press **Space** | The second line. Only one line changes for each press. |
@@ -51,9 +51,63 @@ Do not save the Island scene after this test.
 | 9 | Click **All, one after another**. Try to walk between the dialogues | The explorer moves only after the last dialogue closes |
 | 10 | Stop Play. Open another scene and choose **Don't Save** | The Island scene is not changed |
 
-## 4. Use it in the game
+## 4. Test the Pause menu
 
-Add an empty object with `DialogueController` to the scene. If the scene has a `ProgressManager`, the bird dialogue then works by itself.
+| # | Do this | You should see |
+|---|---|---|
+| 1 | Click **Screens > Pause Menu > Create Test Scene** and press **Play** | `Game time` counts up at the top left. 2 test buttons on the right. |
+| 2 | Press **Esc** | A wooden box with the title `Paused` and 4 buttons: Resume, Settings, Restart, Main Menu. `Game time` stops. |
+| 3 | Press **Esc** again | The box closes. `Game time` counts again. |
+| 4 | Press **Esc**, then click **Resume** | The same as step 3 |
+| 5 | Press **Esc**, then click **Settings** | The title `Settings`, 2 sliders and a Back button |
+| 6 | Move both sliders. Click **Back**, then **Settings** again | The sliders are where you left them |
+| 7 | Press **Esc** in the settings | It goes back to the `Paused` box. `Game time` is still stopped. Press **Esc** again to close it. |
+| 8 | Click **Open a dialogue**. Press **Esc** | The pause menu does **not** open. Read the dialogue to the end. |
+| 9 | Click **Open an Esc screen**. Press **Esc** one time | The test screen closes. The pause menu does **not** open. |
+| 10 | Press **Esc** one more time | Now the pause menu opens |
+| 11 | Click **Main Menu** | The main menu opens and moves normally. In its Settings, both sliders have your values, and the music has your volume. |
+| 12 | Stop Play. Open the test scene again, press **Play**, press **Esc**, and click **Restart** | The Island scene opens. The explorer can walk, so time is running. |
+| 13 | Stop Play. In the Island scene, add an empty object with `PauseMenuController`. Press **Play**, walk, and press **Esc** | The explorer stops. **W A S D**, **J** and **Space** do nothing until you close the menu. Do not save the scene. |
+
+## 5. Test the Game Over screen
+
+| # | Do this | You should see |
+|---|---|---|
+| 1 | Click **Screens > Game Over > Create Test Scene** and press **Play** | 2 test buttons on the right |
+| 2 | Click **Show, game listens** | The screen gets dark slowly. A wooden box says `Your journey ends here, but the island's secrets remain.` in gold, and `Perhaps another attempt will lead you home.` under it. |
+| 3 | Click on top of the test buttons | Nothing happens. They are behind the screen. |
+| 4 | Click **Try Again** | The screen closes. The Console says `Try Again: restart at the cave.` The scene does **not** change. |
+| 5 | Click **Show, nobody listens**, then **Try Again** | The Island scene opens and the explorer can walk |
+| 6 | Stop Play. Open the test scene again, press **Play**, click **Show, game listens**, then **Main Menu** | The main menu opens |
+
+## 6. Test the Ending
+
+| # | Do this | You should see |
+|---|---|---|
+| 1 | Click **Screens > Ending > Create Test Scene** and press **Play** | 1 test button on the right |
+| 2 | Click **Set flag GateOpened** and count | After about 3 seconds the ending opens slowly |
+| 3 | Look at the background | A warm orange and purple sky, dark hills, and a sun that rises for about 6 seconds |
+| 4 | Read the text | The title `You awakened the island`, 3 lines that start with `You did it!`, then `The Team` with Qurat Ul Ain, Ahamed, Habib, Anila, Ahmed and Madeha |
+| 5 | Set the Game view to **1280x720** | All the text is inside the box and easy to read |
+| 6 | Click **Main Menu** | The main menu opens |
+| 7 | Stop Play. Open the test scene again and add `PauseMenuController` to the `EndingTester` object. Press **Play**, click **Set flag GateOpened**, and press **Esc** at once. Wait 5 seconds. | The ending does **not** open while the pause menu is open |
+| 8 | Press **Esc** | The pause menu closes. The ending opens after the rest of the 3 seconds. |
+| 9 | Press **Esc** while the ending is open | The pause menu does **not** open |
+
+## 7. Use the screens in the game
+
+Add an empty object to the Island scene with `DialogueController`, `PauseMenuController`, `GameOverController` and `EndingController`. The scene also needs a `ProgressManager`. Then the bird dialogue, the pause menu and the ending work by themselves.
+
+Game Over needs one call, `gameOver.Show();`, when the player has no health left. To restart at the cave, listen to `TryAgain`:
+
+```csharp
+[SerializeField] private GameOverController gameOver;
+
+private void OnEnable() { gameOver.TryAgain += RestartAtCave; }
+private void OnDisable() { gameOver.TryAgain -= RestartAtCave; }
+```
+
+For the dialogue:
 
 ```csharp
 [SerializeField] private DialogueController dialogue;
@@ -73,3 +127,4 @@ private void OnDialogueEnded(string id)
 | Show your own text | `dialogue.Show("Spirit Bird", new[] { "Hello!", "Follow me." });` |
 | Your own screen opens | `UiLock.Open(this);` |
 | Your own screen closes, and in `OnDisable` | `UiLock.Close(this);` |
+| Before a key opens your screen | `if (UiLock.IsBusy) return;` |

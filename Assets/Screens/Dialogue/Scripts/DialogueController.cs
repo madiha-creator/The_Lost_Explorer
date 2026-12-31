@@ -57,9 +57,7 @@ namespace LostExplorer
         {
             get
             {
-                if (store != null) return store;
-                var file = Resources.Load<TextAsset>("dialogue_lines");
-                store = DialogueStore.FromJson(file == null ? "" : file.text, JsonUtility.FromJson<DialogueFile>);
+                if (store == null) store = DialogueLines.Load();
                 return store;
             }
         }
@@ -124,7 +122,7 @@ namespace LostExplorer
             // Unscaled, so the box also works while the game is paused.
             group.alpha = Mathf.MoveTowards(group.alpha, 1f, Time.unscaledDeltaTime / FadeSeconds);
             // The key or click that opened the box must not also skip the first line.
-            if (Time.frameCount != openedFrame && NextPressed()) queue.Next();
+            if (Time.frameCount != openedFrame && UiLock.IsTop(this) && NextPressed()) queue.Next();
         }
 
         private static bool NextPressed()
@@ -168,11 +166,7 @@ namespace LostExplorer
             group = canvas.AddComponent<CanvasGroup>();
 
             // Invisible. It stops clicks from reaching buttons behind the dialogue.
-            var blocker = new GameObject("ClickBlocker");
-            blocker.transform.SetParent(canvas.transform, false);
-            var blockerImage = blocker.AddComponent<Image>();
-            blockerImage.color = Color.clear;
-            WoodStyle.Place(blockerImage.rectTransform, Vector2.zero, Vector2.one);
+            WoodStyle.MakeBlock(canvas.transform, "ClickBlocker", Color.clear);
 
             Image box = WoodStyle.MakeWoodPanel(canvas.transform, "Box",
                 new Vector2(0.12f, 0.04f), new Vector2(0.88f, 0.26f));

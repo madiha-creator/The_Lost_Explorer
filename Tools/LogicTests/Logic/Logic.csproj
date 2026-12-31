@@ -23,6 +23,12 @@
     <Compile Include="../../../Assets/Screens/Dialogue/Scripts/DialogueStore.cs" />
     <Compile Include="../../../Assets/Screens/Dialogue/Scripts/DialogueQueue.cs" />
     <Compile Include="../../../Assets/Screens/Dialogue/Scripts/DialogueTriggers.cs" />
+    <Compile Include="../../../Assets/Screens/Shared/Scripts/SceneNames.cs" />
+    <Compile Include="../../../Assets/Screens/PauseMenu/Scripts/PauseLogic.cs" />
+    <Compile Include="../../../Assets/Screens/PauseMenu/Scripts/VolumeKeys.cs" />
+    <Compile Include="../../../Assets/Screens/GameOver/Scripts/GameOverLogic.cs" />
+    <Compile Include="../../../Assets/Screens/Ending/Scripts/EndingTimer.cs" />
+    <Compile Include="../../../Assets/Screens/Ending/Scripts/EndingText.cs" />
   </ItemGroup>
 
 </Project>

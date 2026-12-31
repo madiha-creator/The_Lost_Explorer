@@ -20,6 +20,15 @@ namespace LostExplorer
         /// <summary>True while any screen is open.</summary>
         public static bool IsLocked => logic.IsLocked;
 
+        /// <summary>
+        /// Like IsLocked, but also true for the rest of the frame in which the last screen closed.
+        /// Check this before a key opens a screen, so one press cannot close a screen and open another.
+        /// </summary>
+        public static bool IsBusy => logic.IsBusy;
+
+        /// <summary>True for the screen that opened last. The screens under it should ignore keys and clicks.</summary>
+        public static bool IsTop(Object screen) => logic.IsTop(screen);
+
         /// <summary>The player stops at the end of this frame.</summary>
         public static void Open(Object screen)
         {

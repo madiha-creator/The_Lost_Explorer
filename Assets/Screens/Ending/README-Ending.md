@@ -1,13 +1,16 @@
 # Ending Screen
 
-Folder ready, screen not built yet.
+Opens about 3 seconds after `GameFlag.GateOpened` is set. If another screen is open then, it waits. It has not run inside Unity yet.
 
-Shown after the ancient gate opens and the sun rises over the awakened island.
+- `Scripts/EndingController.cs`: builds the screen from code. Put one in the game scene.
+- `Scripts/SunrisePicture.cs`: draws the sky, the sun and the hills
+- `Scripts/EndingText.cs`: the title and the team names
+- `Scripts/EndingTimer.cs`: the logic, without Unity code. Tested in `Tools/LogicTests`.
+- `Scripts/EndingTester.cs`: test button
+- Unity menu: **Screens > Ending > Create Test Scene**
 
-Planned elements:
-- "You awakened the island" message
-- Sunrise ending visual
-- Team credits
-- Main Menu button
+The other lines are `ending` in `Assets/Screens/Dialogue/Resources/dialogue_lines.json`.
 
-Structure: Scenes/ Scripts/ Resources/ — keep all Ending files inside this folder.
+How to test and use it: `Docs/UI_Test_For_Qurat.md`
+
+Keep all files of this screen inside this folder.

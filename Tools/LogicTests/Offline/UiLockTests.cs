@@ -119,4 +119,35 @@ public class UiLockTests
         uiLock.Apply();
         Assert.False(controller.On);
     }
+
+    [Fact]
+    public void Busy_lasts_until_the_end_of_the_frame_that_closed_the_last_screen()
+    {
+        Assert.False(uiLock.IsBusy);
+        var screen = new object();
+        uiLock.Open(screen);
+        Assert.True(uiLock.IsBusy);
+        uiLock.Apply();
+        Assert.True(uiLock.IsBusy);
+
+        uiLock.Close(screen);
+        Assert.False(uiLock.IsLocked);
+        Assert.True(uiLock.IsBusy);
+        uiLock.Apply();
+        Assert.False(uiLock.IsBusy);
+    }
+
+    [Fact]
+    public void Only_the_screen_that_opened_last_is_on_top()
+    {
+        object dialogue = new(), gameOver = new();
+        Assert.False(uiLock.IsTop(dialogue));
+        uiLock.Open(dialogue);
+        uiLock.Open(gameOver);
+        uiLock.Open(dialogue);
+        Assert.True(uiLock.IsTop(gameOver));
+        Assert.False(uiLock.IsTop(dialogue));
+        uiLock.Close(gameOver);
+        Assert.True(uiLock.IsTop(dialogue));
+    }
 }

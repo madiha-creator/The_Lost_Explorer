@@ -12,7 +12,8 @@ namespace LostExplorer
         private readonly Func<IEnumerable<T>> find;
         private readonly Func<T, bool> isOn;
         private readonly Action<T, bool> setOn;
-        private readonly HashSet<object> openScreens = new HashSet<object>();
+        // In the order they opened. The last one is on top.
+        private readonly List<object> openScreens = new List<object>();
         private readonly List<T> switchedOff = new List<T>();
 
         public UiLockLogic(Func<IEnumerable<T>> find, Func<T, bool> isOn, Action<T, bool> setOn)
@@ -24,11 +25,21 @@ namespace LostExplorer
 
         public bool IsLocked => openScreens.Count > 0;
 
+        /// <summary>
+        /// True while a screen is open, and until the end of the frame in which the last one closed.
+        /// The key that closed a screen must not open another one in the same frame.
+        /// </summary>
+        public bool IsBusy { get; private set; }
+
+        /// <summary>True for the screen that opened last. Only this one should read keys and clicks.</summary>
+        public bool IsTop(object screen) => IsLocked && openScreens[openScreens.Count - 1].Equals(screen);
+
         /// <summary>Opening the same screen twice counts once.</summary>
         public void Open(object screen)
         {
             if (screen == null) throw new ArgumentNullException(nameof(screen));
-            openScreens.Add(screen);
+            if (!openScreens.Contains(screen)) openScreens.Add(screen);
+            IsBusy = true;
         }
 
         public void Close(object screen)
@@ -36,9 +47,10 @@ namespace LostExplorer
             if (screen != null) openScreens.Remove(screen);
         }
 
-        /// <summary>Call this every frame. It also catches a player that appears while a screen is open.</summary>
+        /// <summary>Call this at the end of every frame. It also catches a player that appears while a screen is open.</summary>
         public void Apply()
         {
+            IsBusy = IsLocked;
             if (IsLocked)
             {
                 foreach (T item in find())
