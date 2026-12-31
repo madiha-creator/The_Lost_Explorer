@@ -9,6 +9,7 @@
 
   <ItemGroup>
     <Compile Include="../../../Assets/Scripts/Progress/GameFlag.cs" />
+    <Compile Include="../../../Assets/Scripts/Player/PlayerHealthLogic.cs" />
     <Compile Include="../../../Assets/Scripts/Progress/GameArea.cs" />
     <Compile Include="../../../Assets/Scripts/Progress/ProgressState.cs" />
     <Compile Include="../../../Assets/Scripts/Puzzle/SymbolPuzzle.cs" />
