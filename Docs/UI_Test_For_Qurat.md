@@ -1,4 +1,4 @@
-# UI test for Qurat: Dialogue, Pause, Game Over, Ending and HUD
+# UI test for Qurat: Dialogue, Pause, Game Over, Ending, HUD and Journal
 
 These screens have **not run inside Unity yet**. Please do these steps and send Madeha the results.
 
@@ -46,7 +46,7 @@ Do not save the Island scene after this test.
 | 4 | Hold **W** and click **bird_freed** | The explorer stops and does not walk on the spot. A short kick is fine, because the click is also the kick button. |
 | 5 | Press **W A S D**, **J** and **H** while the box is open | The explorer does not move, kick or react |
 | 6 | Press **Space** until the box closes | The explorer does **not** dodge when the box closes |
-| 7 | Walk, press **Space**, and press **J** | Walking, dodge and kick work again |
+| 7 | Walk, press **Space**, and click on an empty place | Walking, dodge and kick work again |
 | 8 | Click **game_over**. Close it with a mouse click | The explorer does **not** kick when the box closes |
 | 9 | Click **All, one after another**. Try to walk between the dialogues | The explorer moves only after the last dialogue closes |
 | 10 | Stop Play. Open another scene and choose **Don't Save** | The Island scene is not changed |
@@ -123,11 +123,45 @@ Now test it with the player. Do not save the Island scene after this test.
 | 1 | Open the Island scene, add an empty object with `HudController`, and press **Play** | The HUD opens. There is **one** yellow message that says `ProgressManager` and `GuideController` were not found. |
 | 2 | Look at the top left | The old dark text panel from the player script is still there. It also shows an objective. **This is expected.** The two boxes do not touch. |
 | 3 | Walk, run, kick and dodge | Everything works. The HUD never stops the player. |
-| 4 | Press **H** | The explorer plays a **hit reaction**. **This is expected for now**, because the player scripts also use H as a test key. |
+| 4 | Press **H** | After your J and H change is merged: **no** hit reaction. H must only ask for a hint. Before that, the explorer still plays a hit reaction, and this is expected. |
 
-## 8. Use the screens in the game
+## 8. Test the Journal
 
-Add an empty object to the Island scene with `HudController`, `DialogueController`, `PauseMenuController`, `GameOverController` and `EndingController`. The scene also needs a `ProgressManager`, and a `GuideController` with its fields filled (see `Docs/Unity_Setup_For_Ahamed.md`). Then the objective, the icons, the hints, the bird dialogue, the pause menu and the ending work by themselves.
+| # | Do this | You should see |
+|---|---|---|
+| 1 | Click **Screens > Journal > Create Test Scene** and press **Play** | The HUD at the top right with `Read the journal`. 10 test buttons on the left. |
+| 2 | Press **J** | A tall wooden page: `Mountain: The Awakening`, the first story text, and `1 / 2`. There are **Close** and **Next** buttons, but no **Back**. The HUD objective is now `Free the spirit bird`. |
+| 3 | Click **Next** | `Jungle: The Spirit Bird` with one part, and `2 / 2`. Now there is **Back**, but no **Next**. |
+| 4 | Click **Back**, then **Next**, then **Close** | The pages change, and then the journal closes |
+| 5 | Press **J** two times | The journal opens at the Jungle page and closes again |
+| 6 | Press **J**, then **Esc** one time | The journal closes. The pause menu does **not** open. |
+| 7 | Press **Esc**, then **J** | The pause menu opens. **J** does nothing. Press **Esc** to close the pause menu. |
+| 8 | Click **BirdFreed** and press **J** | The Jungle page has a second part about the power of Life. Close the journal after each step. |
+| 9 | Click **HasRoyalKey** and press **J** | The Jungle page has a third part about the key. A new page `Shrine: The King's Clue`, and `/ 3`. |
+| 10 | Click **PuzzleSolved** and press **H** at once | A gold message in the upper middle: `The stones are shining. The King's Crest is mine.` It goes away after about 5 seconds. The hint box at the bottom and the HUD box are **not** covered. |
+| 11 | Click **HasCrest** and press **J** | A new page `Cave: The Echo Guardian`, and `/ 4` |
+| 12 | Click **GuardianBeaten** and press **J** | A new page `Ancient Gate: The Final Passage` with one part, and `/ 5` |
+| 13 | Click **GateOpened** and press **J** | The Gate page has a second part about the sunrise |
+| 14 | Read all 5 pages | All the text is inside the page. No page needs to scroll with the normal text. |
+| 15 | Keep the journal open. In the Hierarchy, open **JournalCanvas > Book > Page > View**, select **Text**, and set **Font Size** to `70`. Click on the Game view. | A gold bar appears on the right. The mouse wheel, dragging the text, and dragging the bar all scroll. The text never goes over the title or the buttons. |
+| 16 | Click **Next** or **Back** after you scroll down | The new page starts at the top |
+| 17 | Close the journal, click **Reset the game**, and press **J** | Only 2 pages again |
+| 18 | Stop Play. Delete `ProgressManager` and `GuideController` from the Hierarchy, press **Play**, and press **J** | The journal still opens, with 2 pages. The Console has one yellow `[Journal]` message and one yellow `[HUD]` message. Do not save the scene. |
+
+**J and H in the game.** After your J and H change is merged to `main` and this branch has it, do this test in the Island scene. Add an empty object with `JournalController` and `HudController`, and do not save the scene.
+
+| # | Do this | You should see |
+|---|---|---|
+| 1 | Press **J** | **J must only open the journal.** The explorer does not kick. |
+| 2 | Press **W A S D** and **Space** while the journal is open | The explorer does not move or dodge |
+| 3 | Close the journal and press **H** | **H must only ask for a hint.** The explorer has no hit reaction. |
+| 4 | Click on an empty place, then press **Space** | The kick and the dodge still work |
+
+Before your change is merged, J also kicks and H also plays a hit reaction.
+
+## 9. Use the screens in the game
+
+Add an empty object to the Island scene with `HudController`, `JournalController`, `DialogueController`, `PauseMenuController`, `GameOverController` and `EndingController`. The scene also needs a `ProgressManager`, and a `GuideController` with its fields filled (see `Docs/Unity_Setup_For_Ahamed.md`). Then the objective, the icons, the hints, the journal, the bird dialogue, the pause menu and the ending work by themselves.
 
 The health bar needs a call each time the health changes, and one at the start:
 

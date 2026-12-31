@@ -8,6 +8,7 @@ namespace LostExplorer
     public sealed class ScreenCanvas
     {
         // A higher order is drawn on top. The dialogue box uses 100.
+        public const int JournalOrder = 140;
         public const int PauseOrder = 150;
         public const int EndingOrder = 180;
         public const int GameOverOrder = 200;

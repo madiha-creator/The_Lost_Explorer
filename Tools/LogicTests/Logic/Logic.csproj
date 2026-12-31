@@ -33,6 +33,10 @@
     <Compile Include="../../../Assets/Screens/HUD/Scripts/HudProgress.cs" />
     <Compile Include="../../../Assets/Screens/HUD/Scripts/HealthLogic.cs" />
     <Compile Include="../../../Assets/Screens/HUD/Scripts/HintPanelLogic.cs" />
+    <Compile Include="../../../Assets/Screens/Journal/Scripts/JournalData.cs" />
+    <Compile Include="../../../Assets/Screens/Journal/Scripts/JournalBook.cs" />
+    <Compile Include="../../../Assets/Screens/Journal/Scripts/JournalReader.cs" />
+    <Compile Include="../../../Assets/Screens/Journal/Scripts/PuzzleMessage.cs" />
   </ItemGroup>
 
 </Project>
