@@ -18,6 +18,7 @@
     <Compile Include="../../../Assets/Scripts/AI/IHintSender.cs" />
     <Compile Include="../../../Assets/Scripts/AI/FallbackHintStore.cs" />
     <Compile Include="../../../Assets/Scripts/AI/GuideLogic.cs" />
+    <Compile Include="../../../Assets/Scripts/Enemies/MoveTracker.cs" />
     <Compile Include="../../../Assets/Screens/Shared/Scripts/UiLockLogic.cs" />
     <Compile Include="../../../Assets/Screens/Dialogue/Scripts/DialogueData.cs" />
     <Compile Include="../../../Assets/Screens/Dialogue/Scripts/DialogueStore.cs" />
