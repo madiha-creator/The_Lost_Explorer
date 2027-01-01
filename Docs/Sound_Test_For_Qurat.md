@@ -14,14 +14,12 @@ If something is different from the "You should hear" column, send the section an
 
 Do **not** commit `Island.unity` on this branch.
 
-**Known problem:** the files `footstep` and `jungle_loop` are almost silent. Turn your volume up for them, but turn it down again before the guardian. Please tell Madeha if you can hear them at a normal volume.
-
 ## 2. The player
 
 | # | Do this | You should hear |
 |---|---|---|
-| 1 | Stand still and listen | Only the jungle, very quiet. It goes on for more than 20 seconds. Listen for a gap when it starts again. |
-| 2 | Walk, then hold **Shift** and run | Quiet steps, and faster steps while running. They stop when you stop. |
+| 1 | Stand still and listen | Only the jungle, quiet but clear. It goes on for more than 20 seconds. Listen for a gap when it starts again. |
+| 2 | Walk, then hold **Shift** and run | Quiet but clear steps, and faster steps while running. They stop when you stop. |
 | 3 | Press **K** one time, then click the left mouse button one time | One kick sound each time |
 | 4 | Press **Space** one time | One dodge sound |
 | 5 | Walk against the end of the map | No steps when the explorer does not move |
@@ -43,7 +41,7 @@ Play in the normal order.
 | # | Do this | You should hear |
 |---|---|---|
 | 1 | After you have the Crest, stand far away from the guardian, then walk to it | Its steps get louder when it is near. Far away you hear nothing. |
-| 2 | Let it attack you | The attack sound when each attack starts. The hit sound only when the health goes down. |
+| 2 | Let it attack you | One attack sound for each attack. In a normal attack it hits together with the arm, about half a second after the attack starts. The hit sound only when the health goes down. |
 | 3 | Dodge an attack at the right time | The attack sound, but no hit sound |
 | 4 | Press **Esc** during an attack | The guardian is silent at once |
 | 5 | Stand still until the health is `0 / 5` | One last hit sound. Then no fight sounds while the Game Over screen is open. |

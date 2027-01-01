@@ -11,11 +11,11 @@ public class SoundTests
     // How loud the loudest 0.05 seconds of each file are (RMS, from 0 to 1). Measured in the files.
     private static readonly Dictionary<GameSound, float> Loudness = new()
     {
-        [GameSound.Footstep] = 0.008f, [GameSound.Kick] = 0.247f, [GameSound.Dodge] = 0.221f,
-        [GameSound.PlayerHit] = 0.130f, [GameSound.BirdFree] = 0.026f, [GameSound.BridgeGrow] = 0.083f,
-        [GameSound.StoneTouch] = 0.033f, [GameSound.PuzzleSolved] = 0.133f, [GameSound.GuardianStep] = 0.495f,
-        [GameSound.GuardianAttack] = 0.200f, [GameSound.GuardianFall] = 0.196f, [GameSound.GateOpen] = 0.087f,
-        [GameSound.JungleLoop] = 0.007f
+        [GameSound.Footstep] = 0.060f, [GameSound.Kick] = 0.247f, [GameSound.Dodge] = 0.221f,
+        [GameSound.PlayerHit] = 0.130f, [GameSound.BirdFree] = 0.089f, [GameSound.BridgeGrow] = 0.083f,
+        [GameSound.StoneTouch] = 0.078f, [GameSound.PuzzleSolved] = 0.133f, [GameSound.GuardianStep] = 0.495f,
+        [GameSound.GuardianAttack] = 0.264f, [GameSound.GuardianFall] = 0.196f, [GameSound.GateOpen] = 0.087f,
+        [GameSound.JungleLoop] = 0.054f
     };
 
     private static StepRules PlayerSteps() => new(1.9f, 0.2f);

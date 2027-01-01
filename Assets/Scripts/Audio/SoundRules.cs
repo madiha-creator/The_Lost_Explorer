@@ -31,8 +31,9 @@ namespace LostExplorer
         public const float FullVolumeDistance = 3f;
         public const float SilentDistance = 18f;
 
-        // The file name, and how loud it plays from 0 to 1. The files are not equally loud: footstep and
-        // jungle_loop are very quiet files, so they stay quiet at 1. Lower the number for a louder file.
+        // The file name, and how loud it plays from 0 to 1. The files are not equally loud, so the numbers make
+        // the guardian the loudest and the footsteps and the jungle the quietest. After you change a file,
+        // measure it again and update SoundTests.
         private static readonly Dictionary<GameSound, (string File, float Level)> Sounds =
             new Dictionary<GameSound, (string File, float Level)>
             {
