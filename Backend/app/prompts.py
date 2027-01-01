@@ -42,6 +42,21 @@ LEVEL_TONES = {
     3: "The Ancient Gate is open, and the island is fully awake. You are the spirit bird speaking to the player. Sound strong and hopeful.",
 }
 
+NOTHING_DONE = "nothing in this area yet"
+JOURNAL_READ = "the journal is read"
+BIRD_FREE = "the spirit bird is free, and the player has the Royal Key and the power of Life"
+BRIDGE_GROWN = BIRD_FREE + ". The vine bridge has grown"
+PUZZLE_SOLVED = "the Shrine is open and the puzzle is solved"
+
+# What the player has finished in each area, by awakening level. A missing level means NOTHING_DONE.
+ALREADY_DONE = {
+    "mountain": {1: JOURNAL_READ, 2: JOURNAL_READ, 3: JOURNAL_READ},
+    "jungle": {1: BIRD_FREE, 2: BRIDGE_GROWN, 3: BRIDGE_GROWN},
+    "shrine": {2: PUZZLE_SOLVED, 3: PUZZLE_SOLVED},
+    "cave": {3: "the Echo Guardian is beaten"},
+    "gate": {3: "the Ancient Gate is open"},
+}
+
 STYLE_TONES = {
     "wise": "Speak calmly and wisely.",
     "funny": "Speak with light, friendly humour.",
@@ -54,13 +69,16 @@ Give the player one short hint.
 
 Area: {area}
 Facts: {facts}
+Already done: {already_done}.
 Island Awakening: {level_tone}
 Voice Style: {style_tone}
 
 Rules:
 - Respect the current island awakening level. Do not describe a future objective as already completed.
+- Never tell the player to do something that is already done. If everything in this area is done, say that the path leads onward.
 - Use 1 or 2 full sentences and at most 200 characters in total.
 - Use plain text only: no links, no asterisks, no emojis.
+- Always answer in simple English, even if the player writes in another language.
 - Show the voice through your choice of words. Do not write sounds or actions,
   such as *yawn*, and do not use "...".
 - Speak to the player, who is a person on foot. Never mention wings, feathers,
@@ -81,6 +99,7 @@ def build_hint_prompt(request: HintRequest) -> Prompt:
     system = SYSTEM_TEMPLATE.format(
         area=request.area,
         facts=AREA_FACTS[request.area],
+        already_done=ALREADY_DONE[request.area].get(request.awakening_level, NOTHING_DONE),
         level_tone=LEVEL_TONES[request.awakening_level],
         style_tone=STYLE_TONES[request.guide_style],
     )
