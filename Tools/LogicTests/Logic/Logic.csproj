@@ -20,13 +20,13 @@
     <Compile Include="../../../Assets/Scripts/World/ModelNames.cs" />
     <Compile Include="../../../Assets/Scripts/World/AreaCircle.cs" />
     <Compile Include="../../../Assets/Scripts/World/BridgeDeck.cs" />
-    <Compile Include="../../../Assets/Scripts/World/TemporaryGuardianRule.cs" />
     <Compile Include="../../../Assets/Scripts/AI/HintMessages.cs" />
     <Compile Include="../../../Assets/Scripts/AI/HintRules.cs" />
     <Compile Include="../../../Assets/Scripts/AI/IHintSender.cs" />
     <Compile Include="../../../Assets/Scripts/AI/FallbackHintStore.cs" />
     <Compile Include="../../../Assets/Scripts/AI/GuideLogic.cs" />
     <Compile Include="../../../Assets/Scripts/Enemies/MoveTracker.cs" />
+    <Compile Include="../../../Assets/Scripts/Enemies/GuardianRules.cs" />
     <Compile Include="../../../Assets/Screens/Shared/Scripts/UiLockLogic.cs" />
     <Compile Include="../../../Assets/Screens/Dialogue/Scripts/DialogueData.cs" />
     <Compile Include="../../../Assets/Screens/Dialogue/Scripts/DialogueStore.cs" />

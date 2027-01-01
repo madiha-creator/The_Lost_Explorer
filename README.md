@@ -37,7 +37,7 @@ So far, **3 scenes/screens** have been implemented under `Assets/Screens/` (each
 - **Scene:** `Assets/Screens/Island/Scenes/Island.unity`
 - **Flow:** `MainMenu -> Loading -> Island`
 - **Scripts:**
-  - `Scripts/IslandPlayerController.cs` — Player movement and combat test controls (`WASD` move, `Shift` run, `J` / Left Click kick, `Space` dodge, `H` hit-reaction test) using procedural placeholder motion.
+  - `Scripts/IslandPlayerController.cs` — Player movement. Keys: `WASD` move, `Shift` run, `K` or left click kick, `Space` dodge, `E` interact, `J` journal, `H` hint, `Esc` pause.
   - `Scripts/Editor/IslandSceneBuilder.cs` — Editor helper to build/open the `Island` scene.
 
 ## Upcoming Screen Folders

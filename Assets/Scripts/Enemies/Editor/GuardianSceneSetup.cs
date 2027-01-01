@@ -36,10 +36,11 @@ namespace LostExplorer.EnemyTools
 
             var root = new GameObject(RootName);
             root.transform.position = Position;
+            root.transform.rotation = Quaternion.Euler(0f, 180f, 0f); // It waits with its face to the player.
 
             var model = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
             model.transform.SetParent(root.transform, false);
-            model.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
+            model.transform.localRotation = Quaternion.identity; // Like the explorer: it looks where it walks.
             AssignMaterials(model);
             FitToGround(model);
 

@@ -5,7 +5,7 @@ namespace LostExplorer
 {
     /// <summary>
     /// Plays the explorer's animations. It reads the player's movement, so the movement code does not change.
-    /// Left click kicks and Space dodges. Combat code can call Kick, Dodge and Hit.
+    /// K or left click kicks and Space dodges. Combat code can call Kick, Dodge and Hit.
     /// </summary>
     public sealed class ExplorerAnimator : MonoBehaviour
     {
@@ -57,7 +57,7 @@ namespace LostExplorer
         {
             if (!readInput) return;
             // J is reserved for the journal and H for hints.
-            if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame) Kick();
+            if (PlayerKeys.KickPressed) Kick();
             if (Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame) Dodge();
             // Hit is started by combat code calling Hit(), not by a key.
         }

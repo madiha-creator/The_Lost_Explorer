@@ -15,14 +15,19 @@ namespace LostExplorer
         [Tooltip("Keep this above the guardian's sight range.")]
         [SerializeField] private float retryDistance = 12f;
         [SerializeField] private float messageSeconds = 2.5f;
+        [Tooltip("The model stays this long after the win, so the Die animation can play.")]
+        [SerializeField] private float hideDelay = 4f;
 
         private GuardianController controller;
         private GuardianHealth health;
         private CharacterController body;
         private GameOverController gameOver;
+        private ProgressManager progress;
         private Vector3 startPosition;
         private Text message;
-        private float messageLeft, nextAction;
+        private float messageLeft, nextAction, hideLeft;
+
+        private bool CanFight => progress != null && GuardianRules.CanFight(progress.State);
 
         public void Setup(Transform newModel) => model = newModel;
 
@@ -32,6 +37,10 @@ namespace LostExplorer
             health = GetComponent<GuardianHealth>();
             body = GetComponent<CharacterController>();
             startPosition = transform.position;
+
+            progress = FindAnyObjectByType<ProgressManager>();
+            if (progress == null)
+                Debug.LogError("[Guardian] There is no ProgressManager in the scene, so the fight never starts.", this);
 
             if (controller.player == null)
             {
@@ -51,6 +60,7 @@ namespace LostExplorer
             health.onDeath.AddListener(OnBeaten);
             gameOver = FindAnyObjectByType<GameOverController>();
             if (gameOver != null) gameOver.TryAgain += OnTryAgain;
+            SwitchController(); // Already here, so the guardian does not move in the first frame.
         }
 
         private void OnDisable()
@@ -62,7 +72,7 @@ namespace LostExplorer
 
         private void Update()
         {
-            controller.enabled = !UiLock.IsLocked;
+            SwitchController();
 
             if (messageLeft > 0f)
             {
@@ -70,18 +80,25 @@ namespace LostExplorer
                 if (messageLeft <= 0f) message.text = "";
             }
 
-            if (!UiLock.IsBusy) ReadPlayer();
+            if (hideLeft > 0f)
+            {
+                hideLeft -= Time.deltaTime;
+                if (hideLeft <= 0f) HideModel();
+            }
+
+            if (CanFight && !UiLock.IsBusy) ReadPlayer();
         }
 
-        // The same keys as the player: J or left click kicks, Space dodges.
+        // Switched off, the guardian stands still and does not attack.
+        private void SwitchController() => controller.enabled = CanFight && !UiLock.IsLocked;
+
+        // The same keys as the player: K or left click kicks, Space dodges.
         private void ReadPlayer()
         {
             if (health.IsDead || controller.player == null || Time.time < nextAction) return;
 
             var kb = Keyboard.current;
-            var mouse = Mouse.current;
-            bool kick = (kb != null && kb.jKey.wasPressedThisFrame) ||
-                        (mouse != null && mouse.leftButton.wasPressedThisFrame);
+            bool kick = PlayerKeys.KickPressed;
             bool dodge = kb != null && kb.spaceKey.wasPressedThisFrame;
             if (!kick && !dodge) return;
 
@@ -108,13 +125,19 @@ namespace LostExplorer
 
         private void OnBeaten()
         {
-            var progress = FindAnyObjectByType<ProgressManager>();
             if (progress != null) progress.State.Set(GameFlag.GuardianBeaten);
-            else Debug.LogError("[Guardian] There is no ProgressManager in the scene.", this);
 
             body.enabled = false;
-            if (model != null) model.gameObject.SetActive(false);
+            hideLeft = hideDelay;
             ShowMessage("The Echo Guardian is beaten!");
+        }
+
+        private void HideModel()
+        {
+            // Unity shows a warning in every frame when a script drives a hidden animator.
+            var animations = GetComponent<GuardianAnimator>();
+            if (animations != null) animations.enabled = false;
+            if (model != null) model.gameObject.SetActive(false);
         }
 
         private void OnTryAgain()

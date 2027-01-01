@@ -109,7 +109,6 @@ namespace LostExplorer.EditorTools
             var world = GetOrCreate<WorldController>(scene, "Island Gameplay", changes);
             GetOrAdd<AreaTracker>(world.gameObject, changes);
             GetOrAdd<BridgeWalk>(world.gameObject, changes);
-            GetOrAdd<TemporaryGuardianKey>(world.gameObject, changes); // TEMPORARY, until Habib's fight is ready.
 
             FillIfEmpty(world, "spiritCage", cage, changes);
             FillIfEmpty(world, "royalKey", FindModel(scene, "Royal Key"), changes);
@@ -169,8 +168,8 @@ namespace LostExplorer.EditorTools
             AddArea(scene, "Area Jungle", GameArea.Jungle, 8f, 8f, 8f, changes);
             AddArea(scene, "Area Shrine", GameArea.Shrine, -13f, 12f, 5f, changes);
             AddArea(scene, "Area Symbol Stones", GameArea.Shrine, -8f, 2f, 5f, changes);
-            // There is no cave model yet. Move this one to the place of Habib's guardian.
-            AddArea(scene, "Area Cave", GameArea.Cave, 16f, 14f, 5f, changes);
+            // There is no cave model. This is the place of the Echo Guardian, see GuardianSceneSetup.
+            AddArea(scene, "Area Cave", GameArea.Cave, 0f, 14f, 5f, changes);
             AddArea(scene, "Area Gate", GameArea.Gate, 0f, 20f, 7f, changes);
         }
 
