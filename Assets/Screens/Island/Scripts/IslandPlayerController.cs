@@ -20,7 +20,7 @@ namespace LostExplorer.Island
         {
             if (model != null) modelBasePos = model.localPosition;
             BuildHud();
-            Debug.Log("[Island] Ready. WASD move, Shift run, J/click kick, Space dodge, H hit test.");
+            Debug.Log("[Island] Ready. WASD move, Shift run, Click kick, Space dodge. J journal, H hints.");
         }
 
         private void Update()
@@ -36,12 +36,11 @@ namespace LostExplorer.Island
                 if (kb.aKey.isPressed) input += Vector3.left;
                 if (kb.dKey.isPressed) input += Vector3.right;
                 running = kb.leftShiftKey.isPressed || kb.rightShiftKey.isPressed;
-                if (kb.jKey.wasPressedThisFrame) StartAction(1, "Kick (procedural - Mixamo clip pending)");
-                if (kb.spaceKey.wasPressedThisFrame) StartAction(2, "Dodge (procedural - Mixamo clip pending)");
-                if (kb.hKey.wasPressedThisFrame) StartAction(3, "Hit reaction (procedural - Mixamo clip pending)");
+                // J is reserved for the journal and H for hints.
+                if (kb.spaceKey.wasPressedThisFrame) StartAction(2, "Dodge");
             }
             if (mouse != null && mouse.leftButton.wasPressedThisFrame)
-                StartAction(1, "Kick (procedural - Mixamo clip pending)");
+                StartAction(1, "Kick");
 
             float speed = running ? runSpeed : walkSpeed;
             if (input.sqrMagnitude > 0.001f)
@@ -54,10 +53,10 @@ namespace LostExplorer.Island
                 Quaternion target = Quaternion.LookRotation(input);
                 transform.rotation = Quaternion.Slerp(transform.rotation, target, Time.deltaTime * 10f);
                 if (statusText != null && actionTimer <= 0f)
-                    statusText.text = running ? "Running (procedural bob)" : "Walking (procedural bob)";
+                    statusText.text = running ? "Running" : "Walking";
             }
             else if (statusText != null && actionTimer <= 0f)
-                statusText.text = "Idle (procedural breathing)";
+                statusText.text = "Idle";
 
             AnimateModel(input.sqrMagnitude > 0.001f, running);
             UpdateCamera();
@@ -127,9 +126,9 @@ namespace LostExplorer.Island
             prt.offsetMin = Vector2.zero; prt.offsetMax = Vector2.zero;
             panel.GetComponent<Image>().color = new Color(0.04f, 0.05f, 0.08f, 0.72f);
 
-            statusText = MakeText(panel.transform, "Objective: Free the spirit bird\nWASD move  •  Shift run  •  J / Click kick  •  Space dodge",
+            statusText = MakeText(panel.transform, "Objective: Free the spirit bird\nWASD move  •  Shift run  •  Click kick  •  Space dodge",
                 new Vector2(0f, 0.35f), Vector2.one, 30);
-            MakeText(panel.transform, "Animations: procedural placeholder until Mixamo clips are added",
+            MakeText(panel.transform, "Animations: Idle / Walk / Run / Kick / Dodge / Hit",
                 Vector2.zero, new Vector2(1f, 0.35f), 22);
         }
 

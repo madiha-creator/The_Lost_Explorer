@@ -9,10 +9,18 @@
 
   <ItemGroup>
     <Compile Include="../../../Assets/Scripts/Progress/GameFlag.cs" />
+    <Compile Include="../../../Assets/Scripts/Player/PlayerHealthLogic.cs" />
     <Compile Include="../../../Assets/Scripts/Progress/GameArea.cs" />
     <Compile Include="../../../Assets/Scripts/Progress/ProgressState.cs" />
     <Compile Include="../../../Assets/Scripts/Puzzle/SymbolPuzzle.cs" />
     <Compile Include="../../../Assets/Scripts/Puzzle/ShrinePuzzle.cs" />
+    <Compile Include="../../../Assets/Scripts/World/WorldRules.cs" />
+    <Compile Include="../../../Assets/Scripts/World/WorldPlace.cs" />
+    <Compile Include="../../../Assets/Scripts/World/SymbolStones.cs" />
+    <Compile Include="../../../Assets/Scripts/World/ModelNames.cs" />
+    <Compile Include="../../../Assets/Scripts/World/AreaCircle.cs" />
+    <Compile Include="../../../Assets/Scripts/World/BridgeDeck.cs" />
+    <Compile Include="../../../Assets/Scripts/World/TemporaryGuardianRule.cs" />
     <Compile Include="../../../Assets/Scripts/AI/HintMessages.cs" />
     <Compile Include="../../../Assets/Scripts/AI/HintRules.cs" />
     <Compile Include="../../../Assets/Scripts/AI/IHintSender.cs" />
