@@ -20,6 +20,9 @@
     <Compile Include="../../../Assets/Scripts/World/ModelNames.cs" />
     <Compile Include="../../../Assets/Scripts/World/AreaCircle.cs" />
     <Compile Include="../../../Assets/Scripts/World/BridgeDeck.cs" />
+    <Compile Include="../../../Assets/Scripts/World/Editor/DecorationRules.cs" />
+    <Compile Include="../../../Assets/Scripts/World/Editor/DecorationPath.cs" />
+    <Compile Include="../../../Assets/Scripts/World/Editor/DecorationPlanner.cs" />
     <Compile Include="../../../Assets/Scripts/Audio/SoundRules.cs" />
     <Compile Include="../../../Assets/Scripts/Audio/StepRules.cs" />
     <Compile Include="../../../Assets/Scripts/AI/HintMessages.cs" />
