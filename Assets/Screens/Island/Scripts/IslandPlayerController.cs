@@ -20,13 +20,12 @@ namespace LostExplorer.Island
         {
             if (model != null) modelBasePos = model.localPosition;
             BuildHud();
-            Debug.Log("[Island] Ready. WASD move, Shift run, Click kick, Space dodge. J journal, H hints.");
+            Debug.Log("[Island] Ready. WASD move, Shift run, K or left click kick, Space dodge, E interact, J journal, H hint, Esc pause.");
         }
 
         private void Update()
         {
             var kb = Keyboard.current;
-            var mouse = Mouse.current;
             Vector3 input = Vector3.zero;
             bool running = false;
             if (kb != null)
@@ -39,8 +38,7 @@ namespace LostExplorer.Island
                 // J is reserved for the journal and H for hints.
                 if (kb.spaceKey.wasPressedThisFrame) StartAction(2, "Dodge");
             }
-            if (mouse != null && mouse.leftButton.wasPressedThisFrame)
-                StartAction(1, "Kick");
+            if (PlayerKeys.KickPressed) StartAction(1, "Kick");
 
             float speed = running ? runSpeed : walkSpeed;
             if (input.sqrMagnitude > 0.001f)
@@ -126,10 +124,11 @@ namespace LostExplorer.Island
             prt.offsetMin = Vector2.zero; prt.offsetMax = Vector2.zero;
             panel.GetComponent<Image>().color = new Color(0.04f, 0.05f, 0.08f, 0.72f);
 
-            statusText = MakeText(panel.transform, "Objective: Free the spirit bird\nWASD move  •  Shift run  •  Click kick  •  Space dodge",
-                new Vector2(0f, 0.35f), Vector2.one, 30);
-            MakeText(panel.transform, "Animations: Idle / Walk / Run / Kick / Dodge / Hit",
-                Vector2.zero, new Vector2(1f, 0.35f), 22);
+            // The movement replaces this text in every frame, so the keys need their own text.
+            statusText = MakeText(panel.transform, "Idle", new Vector2(0f, 0.55f), Vector2.one, 30);
+            MakeText(panel.transform, "WASD move  •  Shift run  •  K or left click kick  •  Space dodge\n"
+                + "E interact  •  J journal  •  H hint  •  Esc pause",
+                Vector2.zero, new Vector2(1f, 0.55f), 22);
         }
 
         private Text MakeText(Transform parent, string text, Vector2 min, Vector2 max, int size)

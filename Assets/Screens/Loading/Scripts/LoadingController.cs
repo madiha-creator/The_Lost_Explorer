@@ -126,7 +126,7 @@ namespace LostExplorer.LoadingScreen
             var src = gameObject.AddComponent<AudioSource>();
             src.clip = clip;
             src.loop = true;
-            float saved = PlayerPrefs.GetFloat("MusicVolume", 0.5f);
+            float saved = PlayerPrefs.GetFloat(VolumeKeys.Music, VolumeKeys.MusicDefault);
             src.volume = Mathf.Clamp01(saved) * 0.5f; // gentle
             src.Play();
         }

@@ -30,14 +30,14 @@ So far, **3 scenes/screens** have been implemented under `Assets/Screens/` (each
   - Transparent logo (`Resources/LoadingLogo.png`) at top-center, golden loading bar with `"Loading..."` and percentage, and hint tip (`"Tip: Press H to ask the spirit bird for a hint."`).
   - Shows `"Ready!"` and `"Press any key"` once loading completes.
 - **Functionality & Audio:**
-  - Looping background music (`Resources/music-heroic-age.wav`) synced with the saved `MusicVolume` setting.
+  - Looping background music (`Resources/music-heroic-age.wav`) synced with the saved `LE_MusicVolume` setting.
   - Automatically loads the `Island` scene when any key/mouse button is pressed after loading finishes (or after 4s).
 
 ### 3. Island Gameplay Scene (`Assets/Screens/Island/`)
 - **Scene:** `Assets/Screens/Island/Scenes/Island.unity`
 - **Flow:** `MainMenu -> Loading -> Island`
 - **Scripts:**
-  - `Scripts/IslandPlayerController.cs` — Player movement and combat test controls (`WASD` move, `Shift` run, `J` / Left Click kick, `Space` dodge, `H` hit-reaction test) using procedural placeholder motion.
+  - `Scripts/IslandPlayerController.cs` — Player movement. Keys: `WASD` move, `Shift` run, `K` or left click kick, `Space` dodge, `E` interact, `J` journal, `H` hint, `Esc` pause.
   - `Scripts/Editor/IslandSceneBuilder.cs` — Editor helper to build/open the `Island` scene.
 
 ## Upcoming Screen Folders
@@ -49,3 +49,6 @@ Placeholder folders are set up under `Assets/Screens/` for:
 
 ## Music Credits
 - *"Call to Adventure"* & *"Heroic Age"* by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0 License.
+
+## Sound Credits
+- Sound effects made with ElevenLabs (elevenlabs.io).

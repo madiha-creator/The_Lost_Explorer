@@ -452,14 +452,13 @@ namespace LostExplorer
 
             howPanel = MakePanel(canvasGo.transform, "HowToPlayPanel", "How to Play",
                 "WASD  -  Move\n" +
-                "Mouse  -  Look around\n" +
                 "Shift  -  Run\n" +
-                "E  -  Interact\n" +
+                "K or Left Click  -  Kick\n" +
                 "Space  -  Dodge\n" +
-                "Left Click  -  Kick\n" +
+                "E  -  Interact\n" +
+                "J  -  Journal\n" +
                 "H  -  Ask the guide for a hint\n" +
-                "Q  -  Use power (Life / Light)\n" +
-                "Esc  -  Pause / Close panel");
+                "Esc  -  Pause");
 
             settingsPanel = MakeSettingsPanel(canvasGo.transform);
 
