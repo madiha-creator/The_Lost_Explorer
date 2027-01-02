@@ -20,6 +20,9 @@
     <Compile Include="../../../Assets/Scripts/World/ModelNames.cs" />
     <Compile Include="../../../Assets/Scripts/World/AreaCircle.cs" />
     <Compile Include="../../../Assets/Scripts/World/BridgeDeck.cs" />
+    <Compile Include="../../../Assets/Scripts/World/AwakeningRules.cs" />
+    <Compile Include="../../../Assets/Scripts/World/AwakeningLook.cs" />
+    <Compile Include="../../../Assets/Scripts/World/AwakeningMaterials.cs" />
     <Compile Include="../../../Assets/Scripts/World/Editor/DecorationRules.cs" />
     <Compile Include="../../../Assets/Scripts/World/Editor/DecorationPath.cs" />
     <Compile Include="../../../Assets/Scripts/World/Editor/DecorationPlanner.cs" />
