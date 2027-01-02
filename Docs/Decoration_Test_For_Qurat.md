@@ -58,7 +58,7 @@ Press **Play** and walk to each place. Take one screenshot of each and compare i
 | 2 | Walk around grass, ferns and flowers | You see them from every side, and they have no shadow |
 | 3 | Look at plants, rocks and logs | Nothing floats above the ground |
 | 4 | Walk to the left, right and far end of the map | No tree hides the explorer |
-| 5 | Look at palms, pines and bushes | Write down if leaves are missing from one side. Their materials were not changed. |
+| 5 | Look at palms, pines and bushes | You see their leaves from every side |
 | 6 | Stand in front of each stone and press **E** (after the Shrine is open) | The prompt and the touch are for the stone in front of you. The order moon, mountain, leaf, sun works. |
 
 ## 5. Web build

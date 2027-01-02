@@ -215,6 +215,11 @@ public class DecorationTests
     [InlineData("ivy", false)]
     [InlineData("ivy_asleep", false)]
     [InlineData("portal", false)]
+    [InlineData("leaves", false)]
+    [InlineData("palm", false)]
+    [InlineData("palm_asleep", false)]
+    [InlineData("pine", false)]
+    [InlineData("pine_asleep", false)]
     public void The_leaf_materials_show_both_sides(string name, bool instancing)
     {
         string material = ProjectFiles.Read(Gallery + name + ".mat");
