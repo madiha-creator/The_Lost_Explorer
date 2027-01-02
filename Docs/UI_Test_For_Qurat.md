@@ -44,9 +44,9 @@ Do not save the Island scene after this test.
 | 2 | Right-click in the Hierarchy, choose **Create Empty**, then click **Add Component** and add `DialogueTester` | `DialogueController` is added too |
 | 3 | Press **Play**. Walk with **W A S D** | The explorer walks normally |
 | 4 | Hold **W** and click **bird_freed** | The explorer stops and does not walk on the spot. A short kick is fine, because the click is also the kick button. |
-| 5 | Press **W A S D**, **J** and **H** while the box is open | The explorer does not move, kick or react |
+| 5 | Press **W A S D**, **K**, **J** and **H** while the box is open | The explorer does not move, kick or react |
 | 6 | Press **Space** until the box closes | The explorer does **not** dodge when the box closes |
-| 7 | Walk, press **Space**, and click on an empty place | Walking, dodge and kick work again |
+| 7 | Walk, press **Space**, press **K**, and click on an empty place | Walking, dodge and kick work again |
 | 8 | Click **game_over**. Close it with a mouse click | The explorer does **not** kick when the box closes |
 | 9 | Click **All, one after another**. Try to walk between the dialogues | The explorer moves only after the last dialogue closes |
 | 10 | Stop Play. Open another scene and choose **Don't Save** | The Island scene is not changed |
@@ -67,7 +67,7 @@ Do not save the Island scene after this test.
 | 10 | Press **Esc** one more time | Now the pause menu opens |
 | 11 | Click **Main Menu** | The main menu opens and moves normally. In its Settings, both sliders have your values, and the music has your volume. |
 | 12 | Stop Play. Open the test scene again, press **Play**, press **Esc**, and click **Restart** | The Island scene opens. The explorer can walk, so time is running. |
-| 13 | Stop Play. In the Island scene, add an empty object with `PauseMenuController`. Press **Play**, walk, and press **Esc** | The explorer stops. **W A S D**, **J** and **Space** do nothing until you close the menu. Do not save the scene. |
+| 13 | Stop Play. In the Island scene, add an empty object with `PauseMenuController`. Press **Play**, walk, and press **Esc** | The explorer stops. **W A S D**, **K**, **J** and **Space** do nothing until you close the menu. Do not save the scene. |
 
 ## 5. Test the Game Over screen
 
@@ -121,9 +121,9 @@ Now test it with the player. Do not save the Island scene after this test.
 | # | Do this | You should see |
 |---|---|---|
 | 1 | Open the Island scene, add an empty object with `HudController`, and press **Play** | The HUD opens. There is **one** yellow message that says `ProgressManager` and `GuideController` were not found. |
-| 2 | Look at the top left | The old dark text panel from the player script is still there. It also shows an objective. **This is expected.** The two boxes do not touch. |
+| 2 | Look at the top left | The dark text panel from the player script is still there. It shows what the explorer does, and the keys. **This is expected.** The two boxes do not touch. |
 | 3 | Walk, run, kick and dodge | Everything works. The HUD never stops the player. |
-| 4 | Press **H** | After your J and H change is merged: **no** hit reaction. H must only ask for a hint. Before that, the explorer still plays a hit reaction, and this is expected. |
+| 4 | Press **H** | **No** hit reaction. H only asks for a hint. |
 
 ## 8. Test the Journal
 
@@ -148,16 +148,14 @@ Now test it with the player. Do not save the Island scene after this test.
 | 17 | Close the journal, click **Reset the game**, and press **J** | Only 2 pages again |
 | 18 | Stop Play. Delete `ProgressManager` and `GuideController` from the Hierarchy, press **Play**, and press **J** | The journal still opens, with 2 pages. The Console has one yellow `[Journal]` message and one yellow `[HUD]` message. Do not save the scene. |
 
-**J and H in the game.** After your J and H change is merged to `main` and this branch has it, do this test in the Island scene. Add an empty object with `JournalController` and `HudController`, and do not save the scene.
+**J and H in the game.** Do this test in the Island scene. Add an empty object with `JournalController` and `HudController`, and do not save the scene.
 
 | # | Do this | You should see |
 |---|---|---|
 | 1 | Press **J** | **J must only open the journal.** The explorer does not kick. |
-| 2 | Press **W A S D** and **Space** while the journal is open | The explorer does not move or dodge |
+| 2 | Press **W A S D**, **K** and **Space** while the journal is open | The explorer does not move, kick or dodge |
 | 3 | Close the journal and press **H** | **H must only ask for a hint.** The explorer has no hit reaction. |
-| 4 | Click on an empty place, then press **Space** | The kick and the dodge still work |
-
-Before your change is merged, J also kicks and H also plays a hit reaction.
+| 4 | Press **K**, click on an empty place, then press **Space** | Two kicks and one dodge |
 
 ## 9. Use the screens in the game
 

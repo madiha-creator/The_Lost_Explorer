@@ -1,7 +1,7 @@
 # Island (post-Loading gameplay scene)
 
 Flow: MainMenu -> Loading -> press any key -> Island.
-Controls: WASD move, Shift run, J / left click kick, Space dodge, H hit-reaction test.
+Controls: WASD move, Shift run, K or left click kick, Space dodge, E interact, J journal, H hint, Esc pause.
 
 Animations: Mixamo clips (idle, walk, run, kick, dodge, hit) were NOT in Downloads/project on 2026-12-29, so movement uses procedural placeholder motion (bob/lean/lunge/roll-back). Replace with Animator + Mixamo Humanoid clips when downloaded: FBX for Unity, Without Skin, In Place for walk/run.
 

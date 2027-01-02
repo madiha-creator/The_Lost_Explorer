@@ -19,12 +19,16 @@ namespace LostExplorer
         private GameOverController gameOver;
         private ExplorerAnimator explorer;
 
+        /// <summary>The player really lost health. Sent before the Game Over screen opens.</summary>
+        public event System.Action Hurt;
+
         /// <summary>Does nothing during a dodge, just after a hit, while a screen is open, or at zero health.</summary>
         public void TakeDamage(int amount)
         {
             if (!isActiveAndEnabled) return;
             if (!logic.TakeDamage(amount, Time.time, UiLock.IsLocked)) return;
 
+            Hurt?.Invoke();
             if (explorer != null) explorer.Hit();
             ShowHealth();
             if (!logic.IsDead) return;

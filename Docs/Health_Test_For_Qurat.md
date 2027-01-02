@@ -40,10 +40,12 @@ This scene has no explorer and no guardian. It tests the numbers and the Game Ov
 | 1 | Click **Screens > Island > Open Island Scene**, then **Screens > Island > Add Player Health** | The Console says `The player health is ready.` **Player** has a `PlayerHealth` component. The Hierarchy has one `HudController` and one `GameOverController`. The rest of the scene is the same. |
 | 2 | Click **Screens > Island > Add Player Health** again | `Everything is already in the scene. Nothing changed.` There are no copies. |
 | 3 | Save the scene with **Ctrl + S** and press **Play** | `5 / 5` at the top right, and no red message. There is no guardian yet, and this is fine. |
-| 4 | Walk, run, kick and dodge | Everything works as before |
-| 5 | Press **H** | The explorer may play a hit reaction, but the health stays `5 / 5`. H is only an animation test in the player script. |
+| 4 | Walk, run, kick (**K** or left click) and dodge (**Space**) | Everything works as before |
+| 5 | Press **H** | The explorer does nothing, and the health stays `5 / 5`. H only asks for a hint. |
 
 ## 4. Test with a guardian
+
+This test uses a capsule as the guardian. If `Echo Guardian` is already in the scene, skip this section and do section 5 of `Docs/Island_Test_For_Qurat.md`.
 
 Stop Play first. **Do not save the Island scene after this test.**
 
@@ -63,4 +65,4 @@ Stop Play first. **Do not save the Island scene after this test.**
 
 - The real guardian needs no setup for the health. `PlayerHealth` finds every `GuardianController` that is in the scene at the start, also one that is switched off. It does not find a guardian that code creates later.
 - Other dangers can call `TakeDamage(1)` on `PlayerHealth`. `ResetHealth()` gives full health again.
-- **Try Again only fills the health.** Before, nobody listened to `TryAgain`, so the Island scene loaded again. Now the scene stays open. The code that restarts at the cave must also listen to `TryAgain`, move the player, and call `ResetGuardian()` on the guardian.
+- **Try Again:** `PlayerHealth` fills the health. `GuardianFight` listens to `TryAgain` too: it resets the guardian and moves the player away from it. The scene stays open.
